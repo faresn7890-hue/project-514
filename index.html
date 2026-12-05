@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مشروع 514 | لوحة تحكم المصنع الذكي</title>
+  <title>مشروع 514 | منظومة الرقابة البيئية والسلامة الصناعية</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Firebase SDKs -->
@@ -18,6 +18,7 @@
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
+      --eco: #10b981;
       --success: #22c55e;
       --warning: #f59e0b;
       --danger: #ef4444;
@@ -61,23 +62,9 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
 
-    .login-icon {
-      font-size: 2.6rem;
-      margin-bottom: 10px;
-    }
-
-    .login-box h2 {
-      color: var(--accent);
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .login-box p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-    }
+    .login-icon { font-size: 2.6rem; margin-bottom: 10px; }
+    .login-box h2 { color: var(--eco); font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+    .login-box p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
 
     .login-input {
       width: 100%;
@@ -93,16 +80,14 @@
       transition: border-color 0.2s;
     }
 
-    .login-input:focus {
-      border-color: var(--accent);
-    }
+    .login-input:focus { border-color: var(--eco); }
 
     .login-btn {
       width: 100%;
       padding: 12px;
       border-radius: 12px;
       border: none;
-      background: var(--accent);
+      background: var(--eco);
       color: #0f172a;
       font-size: 1.05rem;
       font-weight: 800;
@@ -110,9 +95,7 @@
       transition: 0.2s;
     }
 
-    .login-btn:hover {
-      background: #7dd3fc;
-    }
+    .login-btn:hover { background: #34d399; }
 
     .login-error {
       color: #f87171;
@@ -142,9 +125,9 @@
     }
 
     .brand h1 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--eco);
     }
 
     .brand p {
@@ -167,7 +150,7 @@
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
@@ -182,39 +165,63 @@
     .dot.online { background: var(--success); box-shadow: 0 0 10px var(--success); }
     .dot.offline { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
 
-    .btn-lock {
+    .btn-header {
       background: #334155;
       color: var(--text-main);
       border: 1px solid #475569;
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
     }
 
-    .btn-lock:hover {
-      background: #475569;
+    .btn-header:hover { background: #475569; }
+    .btn-header.sound-on { background: rgba(16, 185, 129, 0.2); border-color: var(--eco); color: #6ee7b7; }
+
+    /* Compliance Status Bar */
+    .compliance-bar {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
     }
 
-    #alertBanner {
-      display: none;
-      background: rgba(239, 68, 68, 0.18);
+    .compliance-bar.warn {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: var(--warning);
+    }
+
+    .compliance-bar.danger {
+      background: rgba(239, 68, 68, 0.22);
       border: 2px solid var(--danger);
-      color: #fecaca;
-      padding: 16px 20px;
-      border-radius: 14px;
-      margin-bottom: 20px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      text-align: center;
       animation: pulseAlert 1.2s infinite;
+    }
+
+    .compliance-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compliance-sub {
+      font-size: 0.88rem;
+      color: #cbd5e1;
     }
 
     @keyframes pulseAlert {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.01); background: rgba(239, 68, 68, 0.3); }
+      50% { transform: scale(1.01); background: rgba(239, 68, 68, 0.34); }
     }
 
     .section-title {
@@ -229,7 +236,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
     }
 
@@ -242,7 +249,7 @@
     }
 
     .card:hover {
-      border-color: var(--accent);
+      border-color: var(--eco);
       transform: translateY(-2px);
     }
 
@@ -256,9 +263,15 @@
     }
 
     .sensor-value {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 800;
       margin-bottom: 8px;
+    }
+
+    .limit-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
     }
 
     .badge {
@@ -285,23 +298,9 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--accent);
+      background: var(--eco);
       transition: width 0.4s ease, background 0.4s ease;
     }
-
-    .btn-small {
-      margin-top: 10px;
-      background: #334155;
-      color: var(--text-main);
-      border: none;
-      padding: 6px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .btn-small:hover { background: #475569; }
 
     .control-card {
       display: flex;
@@ -310,20 +309,22 @@
     }
 
     .control-info h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 4px;
     }
 
     .control-info span {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
     }
 
+    /* Toggle Switch */
     .switch {
       position: relative;
       display: inline-block;
       width: 56px;
       height: 30px;
+      flex-shrink: 0;
     }
 
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -351,6 +352,59 @@
 
     input:checked + .slider { background-color: var(--success); }
     input:checked + .slider:before { transform: translateX(26px); }
+
+    /* Incident Log */
+    .log-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .log-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .btn-clear {
+      background: #334155;
+      color: var(--text-main);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-clear:hover { background: #475569; }
+
+    .log-list {
+      list-style: none;
+      max-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-item {
+      background: #0f172a;
+      border-right: 4px solid var(--danger);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .log-item.empty {
+      border-right-color: var(--eco);
+      color: var(--text-muted);
+    }
 
     .estop-wrapper {
       margin-top: 24px;
@@ -385,11 +439,11 @@
 <!-- شاشة حماية الدخول بكلمة مرور -->
 <div id="loginOverlay">
   <div class="login-box">
-    <div class="login-icon">🔐</div>
-    <h2>مشروع 514 — دخول آمن</h2>
-    <p>أدخل كلمة المرور للوصول إلى لوحة تحكم المصنع</p>
+    <div class="login-icon">🌿</div>
+    <h2>مشروع 514 — الرقابة البيئية</h2>
+    <p>أدخل كلمة المرور للدخول إلى محطة مراقبة المصنع</p>
     <input type="password" id="passInput" class="login-input" placeholder="••••••" onkeypress="handlePassKey(event)" />
-    <button class="login-btn" onclick="checkPassword()">دخول للوحة التحكم</button>
+    <button class="login-btn" onclick="checkPassword()">دخول المفتش البيئي</button>
     <div id="loginError" class="login-error">❌ كلمة المرور غير صحيحة، حاول مرة أخرى</div>
   </div>
 </div>
@@ -397,86 +451,89 @@
 <div class="container">
   <header>
     <div class="brand">
-      <h1>🏭 مشروع 514 — مراقبة والتحكم في المصنع</h1>
-      <p>نظام IoT للمراقبة اللحظية وإدارة خطوط الإنتاج عن بُعد</p>
+      <h1>🌿 مشروع 514 — منظومة الرقابة البيئية والسلامة الصناعية</h1>
+      <p>مراقبة الانبعاثات، جودة الهواء الداخلي، والإنذار المبكر للحرائق عن بُعد</p>
     </div>
 
     <div class="statuses-wrapper">
-      <!-- حالة السحابة -->
       <div class="status-box">
         <div id="cloudDot" class="dot"></div>
         <span id="cloudText">السحابة: جاري الاتصال...</span>
       </div>
 
-      <!-- حالة الهاردوير ESP32 -->
       <div class="status-box">
         <div id="hwDot" class="dot offline"></div>
         <span id="hwText">الهاردوير: غير متصل</span>
       </div>
 
-      <!-- زر القفل -->
-      <button class="btn-lock" onclick="lockDashboard()">🔒 قفل</button>
+      <button id="soundBtn" class="btn-header" onclick="toggleAudioAlert()">🔕 صوت الإنذار: مغلق</button>
+      <button class="btn-header" onclick="lockDashboard()">🔒 قفل</button>
     </div>
   </header>
 
-  <div id="alertBanner">⚠️ تنبيه خطر في المصنع! يرجى مراجعة قرايات الغاز أو الحريق فوراً.</div>
+  <!-- شريط حالة المطابقة البيئية -->
+  <div id="complianceBar" class="compliance-bar">
+    <div class="compliance-title" id="complianceTitle">✅ المصنع مطابق للاشتراطات البيئية ومعايير السلامة</div>
+    <div class="compliance-sub" id="complianceSub">جميع الانبعاثات ودرجات الحرارة ضمن الحدود الآمنة</div>
+  </div>
 
-  <div class="section-title">📊 قرايات الحساسات المباشرة (Live Telemetry)</div>
+  <!-- قرايات الحساسات البيئية -->
+  <div class="section-title">📡 القياسات البيئية المباشرة (Environmental Telemetry)</div>
   <div class="grid">
+    <!-- الحرارة -->
     <div class="card">
       <div class="card-header">
-        <span>درجة الحرارة (DHT22)</span>
+        <span>درجة حرارة بيئة العمل</span>
         <span>🌡️</span>
       </div>
       <div class="sensor-value"><span id="tempVal">--</span> °C</div>
-      <span id="tempBadge" class="badge badge-safe">طبيعي</span>
+      <span id="tempBadge" class="badge badge-safe">ضمن الحد الآمن</span>
       <div class="progress-bg"><div id="tempBar" class="progress-fill"></div></div>
+      <div class="limit-note">الحد البيئي الأقصى: 40 °C</div>
     </div>
 
+    <!-- الرطوبة -->
     <div class="card">
       <div class="card-header">
-        <span>نسبة الرطوبة (DHT22)</span>
+        <span>الرطوبة النسبية</span>
         <span>💧</span>
       </div>
       <div class="sensor-value"><span id="humVal">--</span> %</div>
-      <span id="humBadge" class="badge badge-safe">مناسب</span>
+      <span id="humBadge" class="badge badge-safe">معدل طبيعي</span>
       <div class="progress-bg"><div id="humBar" class="progress-fill"></div></div>
+      <div class="limit-note">النطاق المثالي: 30% – 70%</div>
     </div>
 
+    <!-- الغاز والانبعاثات -->
     <div class="card">
       <div class="card-header">
-        <span>الغاز والدخان (MQ-2)</span>
+        <span>الانبعاثات والغازات (MQ-2)</span>
         <span>💨</span>
       </div>
       <div class="sensor-value"><span id="gasVal">--</span> <small style="font-size:0.9rem;color:#94a3b8;">ppm</small></div>
-      <span id="gasBadge" class="badge badge-safe">الهواء آمن</span>
+      <span id="gasBadge" class="badge badge-safe">هواء نقي</span>
       <div class="progress-bg"><div id="gasBar" class="progress-fill"></div></div>
+      <div class="limit-note">حد الإنذار البيئي: 1200 ppm</div>
     </div>
 
+    <!-- الحريق واللهب -->
     <div class="card">
       <div class="card-header">
-        <span>حساس اللهب (Flame)</span>
+        <span>رصد الحرائق واللهب</span>
         <span>🔥</span>
       </div>
-      <div class="sensor-value" id="flameText" style="font-size:1.5rem; margin: 10px 0;">آمن</div>
-      <span id="flameBadge" class="badge badge-safe">لا يوجد حريق</span>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <span>عدّاد الإنتاج (IR Sensor)</span>
-        <span>📦</span>
-      </div>
-      <div class="sensor-value"><span id="countVal">0</span> <small style="font-size:0.95rem;color:#94a3b8;">وحدة</small></div>
-      <button class="btn-small" onclick="resetCounter()">🔄 تصفير العدّاد</button>
+      <div class="sensor-value" id="flameText" style="font-size:1.55rem; margin: 10px 0;">آمن تماماً</div>
+      <span id="flameBadge" class="badge badge-safe">لا يوجد اشتعال</span>
+      <div class="limit-note">استجابة فورية + تشغيل سارينة</div>
     </div>
   </div>
 
-  <div class="section-title">🎛️ لوحة التحكم عن بُعد (Relays Control)</div>
+  <!-- لوحة التحكم في التهوية والإضاءة والسلامة -->
+  <div class="section-title">🎛️ وحدات التحكم البيئي والسلامة (Environmental Controls)</div>
   <div class="grid">
     <div class="card control-card">
       <div class="control-info">
-        <h3>🌀 شفاط التهوية</h3>
+        <h3>🌀 شفاط طرد الانبعاثات</h3>
         <span id="status_fan">متوقف (OFF)</span>
       </div>
       <label class="switch">
@@ -487,51 +544,61 @@
 
     <div class="card control-card">
       <div class="control-info">
-        <h3>⚙️ خط الإنتاج الرئيسي</h3>
-        <span id="status_machine1">متوقف (OFF)</span>
+        <h3>💡 إضاءة صالة المصنع</h3>
+        <span id="status_light">متوقفة (OFF)</span>
       </div>
       <label class="switch">
-        <input type="checkbox" id="sw_machine1" onchange="toggleControl('machine1', this)">
+        <input type="checkbox" id="sw_light" onchange="toggleControl('light', this)">
         <span class="slider"></span>
       </label>
     </div>
 
     <div class="card control-card">
       <div class="control-info">
-        <h3>❄️ نظام التبريد / الإضاءة</h3>
-        <span id="status_machine2">متوقف (OFF)</span>
+        <h3>❄️ نظام التبريد والترطيب</h3>
+        <span id="status_cooling">متوقف (OFF)</span>
       </div>
       <label class="switch">
-        <input type="checkbox" id="sw_machine2" onchange="toggleControl('machine2', this)">
+        <input type="checkbox" id="sw_cooling" onchange="toggleControl('cooling', this)">
         <span class="slider"></span>
       </label>
     </div>
 
     <div class="card control-card">
       <div class="control-info">
-        <h3>🚨 سارينة الإنذار اليدوي</h3>
-        <span id="status_aux">متوقف (OFF)</span>
+        <h3>🚨 سارينة الإنذار البيئي</h3>
+        <span id="status_alarm">متوقفة (OFF)</span>
       </div>
       <label class="switch">
-        <input type="checkbox" id="sw_aux" onchange="toggleControl('aux', this)">
+        <input type="checkbox" id="sw_alarm" onchange="toggleControl('alarm', this)">
         <span class="slider"></span>
       </label>
     </div>
   </div>
 
+  <!-- سجل التنبيهات والمخالفات البيئية -->
+  <div class="section-title">📋 سجل التنبيهات والمخالفات البيئية اللحظي</div>
+  <div class="log-card">
+    <div class="log-header">
+      <span style="font-size:0.9rem; color:var(--text-muted);">يسجّل تلقائياً أي تجاوز للحرارة أو الغازات أو رصد حريق</span>
+      <button class="btn-clear" onclick="clearLogs()">مسح السجل</button>
+    </div>
+    <ul id="logList" class="log-list">
+      <li class="log-item empty">لا توجد مخالفات أو تنبيهات مسجلة حتى الآن.</li>
+    </ul>
+  </div>
+
+  <!-- إيقاف طوارئ -->
   <div class="estop-wrapper">
-    <button class="btn-estop" onclick="emergencyStop()">🛑 إيقاف طوارئ لجميع المعدات (EMERGENCY STOP)</button>
+    <button class="btn-estop" onclick="emergencyShutdown()">🛑 إغلاق طوارئ للمنشأة (EMERGENCY SHUTDOWN)</button>
   </div>
 
   <footer>
-    مشروع 514 — نظام مراقبة وتحكم المصنع الذكي | آخر تحديث من الهاردوير: <span id="lastTime">لم يتصل بعد</span>
+    مشروع 514 — منظومة الرقابة البيئية والسلامة الصناعية | آخر تحديث من الهاردوير: <span id="lastTime">لم يتصل بعد</span>
   </footer>
 </div>
 
 <script>
-  // ==========================================
-  // 1. كلمة المرور للدخول (تقدر تغيرها من هنا)
-  // ==========================================
   const DASHBOARD_PASSWORD = "514514";
 
   function checkPassword() {
@@ -556,14 +623,42 @@
     document.getElementById('loginOverlay').style.display = 'flex';
   }
 
-  // التحقق لو المستخدم مسجل دخول بالفعل في الجلسة الحالية
   if (sessionStorage.getItem('auth_514') === 'true') {
     document.getElementById('loginOverlay').style.display = 'none';
   }
 
-  // ==========================================
-  // 2. إعدادات Firebase الخاصة بمشروع 514
-  // ==========================================
+  let audioEnabled = false;
+  let audioCtx = null;
+
+  function toggleAudioAlert() {
+    audioEnabled = !audioEnabled;
+    const btn = document.getElementById('soundBtn');
+    if (audioEnabled) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      btn.innerText = '🔔 صوت الإنذار: مفعّل';
+      btn.classList.add('sound-on');
+      playBeep(660, 0.15);
+    } else {
+      btn.innerText = '🔕 صوت الإنذار: مغلق';
+      btn.classList.remove('sound-on');
+    }
+  }
+
+  function playBeep(freq = 880, duration = 0.25) {
+    if (!audioEnabled || !audioCtx) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
   const firebaseConfig = {
     apiKey: "AIzaSyBBceiL0tn5uNDeB4NaZcx5haj2p4a0oJs",
     authDomain: "project-mte514.firebaseapp.com",
@@ -578,9 +673,6 @@
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
-  // ==========================================
-  // 3. مراقبة اتصال الهاردوير (ESP32 Heartbeat)
-  // ==========================================
   let lastHardwareSeen = 0;
   let lastHeartbeatVal = null;
   let isFirstLoad = true;
@@ -597,7 +689,6 @@
     }
   }
 
-  // فحص كل ثانية: لو عدّى 6 ثواني بدون نبضة جديدة من الـ ESP32 يعتبر غير متصل
   setInterval(() => {
     if (lastHardwareSeen > 0 && (Date.now() - lastHardwareSeen <= 6000)) {
       setHardwareStatus(true);
@@ -606,13 +697,35 @@
     }
   }, 1000);
 
-  // ==========================================
-  // 4. تحديث واجهة الحساسات والتحكم
-  // ==========================================
+  let lastLoggedType = "";
+  let lastLogTime = 0;
+
+  function addIncidentLog(message) {
+    const now = Date.now();
+    if (message === lastLoggedType && (now - lastLogTime < 10000)) return;
+    lastLoggedType = message;
+    lastLogTime = now;
+
+    const list = document.getElementById('logList');
+    const emptyItem = list.querySelector('.empty');
+    if (emptyItem) emptyItem.remove();
+
+    const li = document.createElement('li');
+    li.className = 'log-item';
+    const timeStr = new Date().toLocaleTimeString('ar-EG');
+    li.innerHTML = `<span>🚨 ${message}</span><small style="color:#94a3b8;">${timeStr}</small>`;
+    list.prepend(li);
+  }
+
+  function clearLogs() {
+    const list = document.getElementById('logList');
+    list.innerHTML = '<li class="log-item empty">تم مسح السجل — لا توجد تنبيهات حالية.</li>';
+    lastLoggedType = "";
+  }
+
   function updateSensorsUI(data) {
     if (!data) return;
 
-    // التحقق من نبضة الهاردوير (تجاهل القيمة المخزنة القديمة عند أول فتح للصفحة)
     const currentHb = data.heartbeat ?? JSON.stringify(data);
     if (isFirstLoad) {
       isFirstLoad = false;
@@ -628,44 +741,54 @@
     const hum = Number(data.humidity ?? 0);
     const gas = Number(data.gas ?? 0);
     const flame = Boolean(data.flame ?? false);
-    const count = Number(data.product_count ?? 0);
 
     document.getElementById('tempVal').innerText = temp.toFixed(1);
     const tempBar = document.getElementById('tempBar');
     const tempBadge = document.getElementById('tempBadge');
     tempBar.style.width = Math.min((temp / 60) * 100, 100) + '%';
-    if (temp >= 45) {
+    if (temp >= 40) {
       tempBadge.className = 'badge badge-danger';
-      tempBadge.innerText = 'حرارة مرتفعة!';
+      tempBadge.innerText = 'تجاوز الحد الحراري!';
       tempBar.style.background = 'var(--danger)';
-    } else if (temp >= 35) {
+    } else if (temp >= 33) {
       tempBadge.className = 'badge badge-warn';
-      tempBadge.innerText = 'دافئ';
+      tempBadge.innerText = 'ارتفاع ملحوظ';
       tempBar.style.background = 'var(--warning)';
     } else {
       tempBadge.className = 'badge badge-safe';
-      tempBadge.innerText = 'طبيعي';
-      tempBar.style.background = 'var(--accent)';
+      tempBadge.innerText = 'ضمن الحد الآمن';
+      tempBar.style.background = 'var(--eco)';
     }
 
     document.getElementById('humVal').innerText = hum.toFixed(0);
-    document.getElementById('humBar').style.width = Math.min(hum, 100) + '%';
+    const humBar = document.getElementById('humBar');
+    const humBadge = document.getElementById('humBadge');
+    humBar.style.width = Math.min(hum, 100) + '%';
+    if (hum > 75) {
+      humBadge.className = 'badge badge-warn';
+      humBadge.innerText = 'رطوبة مرتفعة';
+      humBar.style.background = 'var(--warning)';
+    } else {
+      humBadge.className = 'badge badge-safe';
+      humBadge.innerText = 'معدل طبيعي';
+      humBar.style.background = 'var(--accent)';
+    }
 
     document.getElementById('gasVal').innerText = gas;
     const gasBar = document.getElementById('gasBar');
     const gasBadge = document.getElementById('gasBadge');
     gasBar.style.width = Math.min((gas / 4095) * 100, 100) + '%';
-    if (gas >= 1500) {
+    if (gas >= 1200) {
       gasBadge.className = 'badge badge-danger';
-      gasBadge.innerText = 'خطر تسريب غاز!';
+      gasBadge.innerText = 'تلوث / تسريب غاز خطير!';
       gasBar.style.background = 'var(--danger)';
-    } else if (gas >= 800) {
+    } else if (gas >= 700) {
       gasBadge.className = 'badge badge-warn';
-      gasBadge.innerText = 'نسبة مرتفعة';
+      gasBadge.innerText = 'انبعاثات متوسطة';
       gasBar.style.background = 'var(--warning)';
     } else {
       gasBadge.className = 'badge badge-safe';
-      gasBadge.innerText = 'الهواء آمن';
+      gasBadge.innerText = 'هواء نقي';
       gasBar.style.background = 'var(--success)';
     }
 
@@ -675,39 +798,55 @@
       flameText.innerText = '🔥 خطر حريق!';
       flameText.style.color = 'var(--danger)';
       flameBadge.className = 'badge badge-danger';
-      flameBadge.innerText = 'تم رصد لهب';
+      flameBadge.innerText = 'تم رصد لهب!';
     } else {
-      flameText.innerText = 'آمن';
+      flameText.innerText = 'آمن تماماً';
       flameText.style.color = 'var(--success)';
       flameBadge.className = 'badge badge-safe';
-      flameBadge.innerText = 'لا يوجد حريق';
+      flameBadge.innerText = 'لا يوجد اشتعال';
     }
 
-    document.getElementById('countVal').innerText = count;
+    const compBar = document.getElementById('complianceBar');
+    const compTitle = document.getElementById('complianceTitle');
+    const compSub = document.getElementById('complianceSub');
 
-    const alertBanner = document.getElementById('alertBanner');
-    let alerts = [];
-    if (flame) alerts.push('🔥 تم اكتشاف حريق/لهب!');
-    if (gas >= 1500) alerts.push('💨 تسريب غاز أو دخان كثيف!');
-    if (temp >= 45) alerts.push('🌡️ ارتفاع خطير في درجة الحرارة!');
+    let dangers = [];
+    if (flame) dangers.push('رصد حريق/لهب داخل المصنع');
+    if (gas >= 1200) dangers.push(`تجاوز حد الانبعاثات والغاز (${gas} ppm)`);
+    if (temp >= 40) dangers.push(`ارتفاع خطير في درجة الحرارة (${temp.toFixed(1)}°C)`);
 
-    if (alerts.length > 0) {
-      alertBanner.style.display = 'block';
-      alertBanner.innerText = '⚠️ تحذير طارئ: ' + alerts.join(' | ');
+    if (dangers.length > 0) {
+      compBar.className = 'compliance-bar danger';
+      compTitle.innerText = '🚨 حالة طوارئ بيئية: ' + dangers.join(' + ');
+      compSub.innerText = 'تم تفعيل الشفاط وسارينة الإنذار تلقائياً لحماية المنشأة';
+      addIncidentLog(dangers.join(' | '));
+      playBeep(950, 0.3);
+    } else if (gas >= 700 || temp >= 33) {
+      compBar.className = 'compliance-bar warn';
+      compTitle.innerText = '⚠️ تنبيه وقائي: اقتراب القيم من الحد البيئي المسموح';
+      compSub.innerText = 'يُنصح بتشغيل شفاط التهوية أو نظام التبريد';
     } else {
-      alertBanner.style.display = 'none';
+      compBar.className = 'compliance-bar';
+      compTitle.innerText = '✅ المصنع مطابق للاشتراطات البيئية ومعايير السلامة';
+      compSub.innerText = 'جميع الانبعاثات ودرجات الحرارة ضمن الحدود الآمنة';
     }
   }
 
   function updateControlsUI(controls) {
     if (!controls) return;
-    ['fan', 'machine1', 'machine2', 'aux'].forEach(key => {
+    const labels = {
+      fan: ['يعمل الآن (ON)', 'متوقف (OFF)'],
+      light: ['مضاءة (ON)', 'متوقفة (OFF)'],
+      cooling: ['يعمل الآن (ON)', 'متوقف (OFF)'],
+      alarm: ['تعمل الآن (ON)', 'متوقفة (OFF)']
+    };
+    ['fan', 'light', 'cooling', 'alarm'].forEach(key => {
       const state = Boolean(controls[key]);
       const sw = document.getElementById('sw_' + key);
       const st = document.getElementById('status_' + key);
       if (sw) sw.checked = state;
       if (st) {
-        st.innerText = state ? 'يعمل الآن (ON)' : 'متوقف (OFF)';
+        st.innerText = state ? labels[key][0] : labels[key][1];
         st.style.color = state ? '#4ade80' : '#94a3b8';
       }
     });
@@ -717,17 +856,14 @@
     db.ref('factory_514/controls/' + key).set(checkbox.checked);
   }
 
-  function resetCounter() {
-    db.ref('factory_514/sensors/product_count').set(0);
-  }
-
-  function emergencyStop() {
+  function emergencyShutdown() {
     db.ref('factory_514/controls').set({
-      fan: false,
-      machine1: false,
-      machine2: false,
-      aux: false
+      fan: true,
+      light: false,
+      cooling: false,
+      alarm: true
     });
+    addIncidentLog('تم تفعيل إغلاق الطوارئ اليدوي من غرفة المراقبة');
   }
 
   db.ref('.info/connected').on('value', (snap) => {
