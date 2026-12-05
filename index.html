@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشروع 514 | لوحة تحكم المصنع الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .status-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .dot.online { background: var(--success); box-shadow: 0 0 10px var(--success); }
+    .dot.offline { background: var(--danger); }
+
+    #alertBanner {
+      display: none;
+      background: rgba(239, 68, 68, 0.18);
+      border: 2px solid var(--danger);
+      color: #fecaca;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: center;
+      animation: pulseAlert 1.2s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.01); background: rgba(239, 68, 68, 0.3); }
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 22px 0 14px;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .sensor-value {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-safe { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+    .progress-bg {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.4s ease, background 0.4s ease;
+    }
+
+    .btn-small {
+      margin-top: 10px;
+      background: #334155;
+      color: var(--text-main);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-small:hover { background: #475569; }
+
+    .control-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .control-info span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 56px;
+      height: 30px;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #334155;
+      transition: 0.3s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider { background-color: var(--success); }
+    input:checked + .slider:before { transform: translateX(26px); }
+
+    .estop-wrapper {
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .btn-estop {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);
+      transition: 0.2s;
+    }
+
+    .btn-estop:hover { background: #dc2626; transform: scale(1.02); }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>🏭 مشروع 514 — مراقبة والتحكم في المصنع</h1>
+      <p>نظام IoT للمراقبة اللحظية وإدارة خطوط الإنتاج عن بُعد</p>
+    </div>
+    <div class="status-box">
+      <div id="connDot" class="dot"></div>
+      <span id="connText">جاري الاتصال...</span>
+    </div>
+  </header>
+
+  <div id="alertBanner">⚠️ تنبيه خطر في المصنع! يرجى مراجعة قرايات الغاز أو الحريق فوراً.</div>
+
+  <div class="section-title">📊 قرايات الحساسات المباشرة (Live Telemetry)</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">
+        <span>درجة الحرارة (DHT22)</span>
+        <span>🌡️</span>
+      </div>
+      <div class="sensor-value"><span id="tempVal">--</span> °C</div>
+      <span id="tempBadge" class="badge badge-safe">طبيعي</span>
+      <div class="progress-bg"><div id="tempBar" class="progress-fill"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>نسبة الرطوبة (DHT22)</span>
+        <span>💧</span>
+      </div>
+      <div class="sensor-value"><span id="humVal">--</span> %</div>
+      <span id="humBadge" class="badge badge-safe">مناسب</span>
+      <div class="progress-bg"><div id="humBar" class="progress-fill"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>الغاز والدخان (MQ-2)</span>
+        <span>💨</span>
+      </div>
+      <div class="sensor-value"><span id="gasVal">--</span> <small style="font-size:0.9rem;color:#94a3b8;">ppm</small></div>
+      <span id="gasBadge" class="badge badge-safe">الهواء آمن</span>
+      <div class="progress-bg"><div id="gasBar" class="progress-fill"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>حساس اللهب (Flame)</span>
+        <span>🔥</span>
+      </div>
+      <div class="sensor-value" id="flameText" style="font-size:1.5rem; margin: 10px 0;">آمن</div>
+      <span id="flameBadge" class="badge badge-safe">لا يوجد حريق</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>عدّاد الإنتاج (IR Sensor)</span>
+        <span>📦</span>
+      </div>
+      <div class="sensor-value"><span id="countVal">0</span> <small style="font-size:0.95rem;color:#94a3b8;">وحدة</small></div>
+      <button class="btn-small" onclick="resetCounter()">🔄 تصفير العدّاد</button>
+    </div>
+  </div>
+
+  <div class="section-title">🎛️ لوحة التحكم عن بُعد (Relays Control)</div>
+  <div class="grid">
+    <div class="card control-card">
+      <div class="control-info">
+        <h3>🌀 شفاط التهوية</h3>
+        <span id="status_fan">متوقف (OFF)</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="sw_fan" onchange="toggleControl('fan', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="card control-card">
+      <div class="control-info">
+        <h3>⚙️ خط الإنتاج الرئيسي</h3>
+        <span id="status_machine1">متوقف (OFF)</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="sw_machine1" onchange="toggleControl('machine1', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="card control-card">
+      <div class="control-info">
+        <h3>❄️ نظام التبريد / الإضاءة</h3>
+        <span id="status_machine2">متوقف (OFF)</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="sw_machine2" onchange="toggleControl('machine2', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="card control-card">
+      <div class="control-info">
+        <h3>🚨 سارينة الإنذار اليدوي</h3>
+        <span id="status_aux">متوقف (OFF)</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="sw_aux" onchange="toggleControl('aux', this)">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="estop-wrapper">
+    <button class="btn-estop" onclick="emergencyStop()">🛑 إيقاف طوارئ لجميع المعدات (EMERGENCY STOP)</button>
+  </div>
+
+  <footer>
+    مشروع 514 — نظام مراقبة وتحكم المصنع الذكي | آخر تحديث: <span id="lastTime">--:--:--</span>
+  </footer>
+</div>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBBceiL0tn5uNDeB4NaZcx5haj2p4a0oJs",
+    authDomain: "project-mte514.firebaseapp.com",
+    databaseURL: "https://project-mte514-default-rtdb.firebaseio.com",
+    projectId: "project-mte514",
+    storageBucket: "project-mte514.firebasestorage.app",
+    messagingSenderId: "869654832462",
+    appId: "1:869654832462:web:38fc00d8a91cabfe1faa1f",
+    measurementId: "G-Q9EXVF1VQ9"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  function updateSensorsUI(data) {
+    if (!data) return;
+
+    const temp = Number(data.temperature ?? 0);
+    const hum = Number(data.humidity ?? 0);
+    const gas = Number(data.gas ?? 0);
+    const flame = Boolean(data.flame ?? false);
+    const count = Number(data.product_count ?? 0);
+
+    document.getElementById('tempVal').innerText = temp.toFixed(1);
+    const tempBar = document.getElementById('tempBar');
+    const tempBadge = document.getElementById('tempBadge');
+    tempBar.style.width = Math.min((temp / 60) * 100, 100) + '%';
+    if (temp >= 45) {
+      tempBadge.className = 'badge badge-danger';
+      tempBadge.innerText = 'حرارة مرتفعة!';
+      tempBar.style.background = 'var(--danger)';
+    } else if (temp >= 35) {
+      tempBadge.className = 'badge badge-warn';
+      tempBadge.innerText = 'دافئ';
+      tempBar.style.background = 'var(--warning)';
+    } else {
+      tempBadge.className = 'badge badge-safe';
+      tempBadge.innerText = 'طبيعي';
+      tempBar.style.background = 'var(--accent)';
+    }
+
+    document.getElementById('humVal').innerText = hum.toFixed(0);
+    document.getElementById('humBar').style.width = Math.min(hum, 100) + '%';
+
+    document.getElementById('gasVal').innerText = gas;
+    const gasBar = document.getElementById('gasBar');
+    const gasBadge = document.getElementById('gasBadge');
+    gasBar.style.width = Math.min((gas / 4095) * 100, 100) + '%';
+    if (gas >= 1500) {
+      gasBadge.className = 'badge badge-danger';
+      gasBadge.innerText = 'خطر تسريب غاز!';
+      gasBar.style.background = 'var(--danger)';
+    } else if (gas >= 800) {
+      gasBadge.className = 'badge badge-warn';
+      gasBadge.innerText = 'نسبة مرتفعة';
+      gasBar.style.background = 'var(--warning)';
+    } else {
+      gasBadge.className = 'badge badge-safe';
+      gasBadge.innerText = 'الهواء آمن';
+      gasBar.style.background = 'var(--success)';
+    }
+
+    const flameText = document.getElementById('flameText');
+    const flameBadge = document.getElementById('flameBadge');
+    if (flame) {
+      flameText.innerText = '🔥 خطر حريق!';
+      flameText.style.color = 'var(--danger)';
+      flameBadge.className = 'badge badge-danger';
+      flameBadge.innerText = 'تم رصد لهب';
+    } else {
+      flameText.innerText = 'آمن';
+      flameText.style.color = 'var(--success)';
+      flameBadge.className = 'badge badge-safe';
+      flameBadge.innerText = 'لا يوجد حريق';
+    }
+
+    document.getElementById('countVal').innerText = count;
+
+    const alertBanner = document.getElementById('alertBanner');
+    let alerts = [];
+    if (flame) alerts.push('🔥 تم اكتشاف حريق/لهب!');
+    if (gas >= 1500) alerts.push('💨 تسريب غاز أو دخان كثيف!');
+    if (temp >= 45) alerts.push('🌡️ ارتفاع خطير في درجة الحرارة!');
+
+    if (alerts.length > 0) {
+      alertBanner.style.display = 'block';
+      alertBanner.innerText = '⚠️ تحذير طارئ: ' + alerts.join(' | ');
+    } else {
+      alertBanner.style.display = 'none';
+    }
+
+    document.getElementById('lastTime').innerText = new Date().toLocaleTimeString('ar-EG');
+  }
+
+  function updateControlsUI(controls) {
+    if (!controls) return;
+    ['fan', 'machine1', 'machine2', 'aux'].forEach(key => {
+      const state = Boolean(controls[key]);
+      const sw = document.getElementById('sw_' + key);
+      const st = document.getElementById('status_' + key);
+      if (sw) sw.checked = state;
+      if (st) {
+        st.innerText = state ? 'يعمل الآن (ON)' : 'متوقف (OFF)';
+        st.style.color = state ? '#4ade80' : '#94a3b8';
+      }
+    });
+  }
+
+  function toggleControl(key, checkbox) {
+    db.ref('factory_514/controls/' + key).set(checkbox.checked);
+  }
+
+  function resetCounter() {
+    db.ref('factory_514/sensors/product_count').set(0);
+  }
+
+  function emergencyStop() {
+    db.ref('factory_514/controls').set({
+      fan: false,
+      machine1: false,
+      machine2: false,
+      aux: false
+    });
+  }
+
+  db.ref('.info/connected').on('value', (snap) => {
+    const dot = document.getElementById('connDot');
+    const txt = document.getElementById('connText');
+    if (snap.val() === true) {
+      dot.className = 'dot online';
+      txt.innerText = 'متصل بالسحابة (Live)';
+    } else {
+      dot.className = 'dot offline';
+      txt.innerText = 'غير متصل بالإنترنت';
+    }
+  });
+
+  db.ref('factory_514/sensors').on('value', (snapshot) => {
+    updateSensorsUI(snapshot.val());
+  });
+
+  db.ref('factory_514/controls').on('value', (snapshot) => {
+    updateControlsUI(snapshot.val());
+  });
+</script>
+
+</body>
+</html>
