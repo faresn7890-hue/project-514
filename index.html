@@ -37,6 +37,92 @@
       padding: 20px;
     }
 
+    /* Login Overlay */
+    #loginOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 26px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .login-icon {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .login-box h2 {
+      color: var(--accent);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text-main);
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .login-input:focus {
+      border-color: var(--accent);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .login-btn:hover {
+      background: #7dd3fc;
+    }
+
+    .login-error {
+      color: #f87171;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Main Container */
     .container {
       max-width: 1150px;
       margin: 0 auto;
@@ -51,31 +137,38 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 20px;
     }
 
     .brand h1 {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--accent);
     }
 
     .brand p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+    }
+
+    .statuses-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .status-box {
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.6);
-      padding: 8px 16px;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
 
     .dot {
@@ -83,10 +176,27 @@
       height: 10px;
       border-radius: 50%;
       background: var(--warning);
+      flex-shrink: 0;
     }
 
     .dot.online { background: var(--success); box-shadow: 0 0 10px var(--success); }
-    .dot.offline { background: var(--danger); }
+    .dot.offline { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.6); }
+
+    .btn-lock {
+      background: #334155;
+      color: var(--text-main);
+      border: 1px solid #475569;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-lock:hover {
+      background: #475569;
+    }
 
     #alertBanner {
       display: none;
@@ -272,15 +382,40 @@
 </head>
 <body>
 
+<!-- شاشة حماية الدخول بكلمة مرور -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <div class="login-icon">🔐</div>
+    <h2>مشروع 514 — دخول آمن</h2>
+    <p>أدخل كلمة المرور للوصول إلى لوحة تحكم المصنع</p>
+    <input type="password" id="passInput" class="login-input" placeholder="••••••" onkeypress="handlePassKey(event)" />
+    <button class="login-btn" onclick="checkPassword()">دخول للوحة التحكم</button>
+    <div id="loginError" class="login-error">❌ كلمة المرور غير صحيحة، حاول مرة أخرى</div>
+  </div>
+</div>
+
 <div class="container">
   <header>
     <div class="brand">
       <h1>🏭 مشروع 514 — مراقبة والتحكم في المصنع</h1>
       <p>نظام IoT للمراقبة اللحظية وإدارة خطوط الإنتاج عن بُعد</p>
     </div>
-    <div class="status-box">
-      <div id="connDot" class="dot"></div>
-      <span id="connText">جاري الاتصال...</span>
+
+    <div class="statuses-wrapper">
+      <!-- حالة السحابة -->
+      <div class="status-box">
+        <div id="cloudDot" class="dot"></div>
+        <span id="cloudText">السحابة: جاري الاتصال...</span>
+      </div>
+
+      <!-- حالة الهاردوير ESP32 -->
+      <div class="status-box">
+        <div id="hwDot" class="dot offline"></div>
+        <span id="hwText">الهاردوير: غير متصل</span>
+      </div>
+
+      <!-- زر القفل -->
+      <button class="btn-lock" onclick="lockDashboard()">🔒 قفل</button>
     </div>
   </header>
 
@@ -389,11 +524,46 @@
   </div>
 
   <footer>
-    مشروع 514 — نظام مراقبة وتحكم المصنع الذكي | آخر تحديث: <span id="lastTime">--:--:--</span>
+    مشروع 514 — نظام مراقبة وتحكم المصنع الذكي | آخر تحديث من الهاردوير: <span id="lastTime">لم يتصل بعد</span>
   </footer>
 </div>
 
 <script>
+  // ==========================================
+  // 1. كلمة المرور للدخول (تقدر تغيرها من هنا)
+  // ==========================================
+  const DASHBOARD_PASSWORD = "514514";
+
+  function checkPassword() {
+    const input = document.getElementById('passInput').value;
+    const errorEl = document.getElementById('loginError');
+    if (input === DASHBOARD_PASSWORD) {
+      sessionStorage.setItem('auth_514', 'true');
+      document.getElementById('loginOverlay').style.display = 'none';
+      errorEl.style.display = 'none';
+    } else {
+      errorEl.style.display = 'block';
+    }
+  }
+
+  function handlePassKey(e) {
+    if (e.key === 'Enter') checkPassword();
+  }
+
+  function lockDashboard() {
+    sessionStorage.removeItem('auth_514');
+    document.getElementById('passInput').value = '';
+    document.getElementById('loginOverlay').style.display = 'flex';
+  }
+
+  // التحقق لو المستخدم مسجل دخول بالفعل في الجلسة الحالية
+  if (sessionStorage.getItem('auth_514') === 'true') {
+    document.getElementById('loginOverlay').style.display = 'none';
+  }
+
+  // ==========================================
+  // 2. إعدادات Firebase الخاصة بمشروع 514
+  // ==========================================
   const firebaseConfig = {
     apiKey: "AIzaSyBBceiL0tn5uNDeB4NaZcx5haj2p4a0oJs",
     authDomain: "project-mte514.firebaseapp.com",
@@ -408,8 +578,51 @@
   firebase.initializeApp(firebaseConfig);
   const db = firebase.database();
 
+  // ==========================================
+  // 3. مراقبة اتصال الهاردوير (ESP32 Heartbeat)
+  // ==========================================
+  let lastHardwareSeen = 0;
+  let lastHeartbeatVal = null;
+  let isFirstLoad = true;
+
+  function setHardwareStatus(isOnline) {
+    const dot = document.getElementById('hwDot');
+    const txt = document.getElementById('hwText');
+    if (isOnline) {
+      dot.className = 'dot online';
+      txt.innerText = 'الهاردوير: متصل (Online)';
+    } else {
+      dot.className = 'dot offline';
+      txt.innerText = 'الهاردوير: غير متصل (Offline)';
+    }
+  }
+
+  // فحص كل ثانية: لو عدّى 6 ثواني بدون نبضة جديدة من الـ ESP32 يعتبر غير متصل
+  setInterval(() => {
+    if (lastHardwareSeen > 0 && (Date.now() - lastHardwareSeen <= 6000)) {
+      setHardwareStatus(true);
+    } else {
+      setHardwareStatus(false);
+    }
+  }, 1000);
+
+  // ==========================================
+  // 4. تحديث واجهة الحساسات والتحكم
+  // ==========================================
   function updateSensorsUI(data) {
     if (!data) return;
+
+    // التحقق من نبضة الهاردوير (تجاهل القيمة المخزنة القديمة عند أول فتح للصفحة)
+    const currentHb = data.heartbeat ?? JSON.stringify(data);
+    if (isFirstLoad) {
+      isFirstLoad = false;
+      lastHeartbeatVal = currentHb;
+    } else if (currentHb !== lastHeartbeatVal) {
+      lastHeartbeatVal = currentHb;
+      lastHardwareSeen = Date.now();
+      setHardwareStatus(true);
+      document.getElementById('lastTime').innerText = new Date().toLocaleTimeString('ar-EG');
+    }
 
     const temp = Number(data.temperature ?? 0);
     const hum = Number(data.humidity ?? 0);
@@ -484,8 +697,6 @@
     } else {
       alertBanner.style.display = 'none';
     }
-
-    document.getElementById('lastTime').innerText = new Date().toLocaleTimeString('ar-EG');
   }
 
   function updateControlsUI(controls) {
@@ -520,14 +731,14 @@
   }
 
   db.ref('.info/connected').on('value', (snap) => {
-    const dot = document.getElementById('connDot');
-    const txt = document.getElementById('connText');
+    const dot = document.getElementById('cloudDot');
+    const txt = document.getElementById('cloudText');
     if (snap.val() === true) {
       dot.className = 'dot online';
-      txt.innerText = 'متصل بالسحابة (Live)';
+      txt.innerText = 'السحابة: متصل';
     } else {
       dot.className = 'dot offline';
-      txt.innerText = 'غير متصل بالإنترنت';
+      txt.innerText = 'السحابة: غير متصل';
     }
   });
 
