@@ -234,9 +234,15 @@
       gap: 8px;
     }
 
+    .sensors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
     }
 
@@ -452,7 +458,7 @@
   <header>
     <div class="brand">
       <h1>🌿 مشروع 514 — منظومة الرقابة البيئية والسلامة الصناعية</h1>
-      <p>مراقبة الانبعاثات، جودة الهواء (CO2)، والإنذار الخماسي للحرائق عن بُعد</p>
+      <p>مراقبة الانبعاثات، جودة الهواء (CO2)، الضوضاء الصناعية، والإنذار الخماسي للحرائق</p>
     </div>
 
     <div class="statuses-wrapper">
@@ -474,12 +480,12 @@
   <!-- شريط حالة المطابقة البيئية -->
   <div id="complianceBar" class="compliance-bar">
     <div class="compliance-title" id="complianceTitle">✅ المصنع مطابق للاشتراطات البيئية ومعايير السلامة</div>
-    <div class="compliance-sub" id="complianceSub">جميع الانبعاثات ودرجات الحرارة ضمن الحدود الآمنة</div>
+    <div class="compliance-sub" id="complianceSub">جميع الانبعاثات ودرجات الحرارة ومستويات الضوضاء ضمن الحدود الآمنة</div>
   </div>
 
   <!-- قرايات الحساسات البيئية -->
   <div class="section-title">📡 القياسات البيئية المباشرة (Environmental Telemetry)</div>
-  <div class="grid">
+  <div class="sensors-grid">
     <!-- الحرارة -->
     <div class="card">
       <div class="card-header">
@@ -528,6 +534,18 @@
       <div class="limit-note">حد الانبعاثات: 1200 ppm</div>
     </div>
 
+    <!-- مستوى الضوضاء والصوت (KY-038) -->
+    <div class="card">
+      <div class="card-header">
+        <span>الضوضاء الصناعية (Sound Sensor)</span>
+        <span>🔊</span>
+      </div>
+      <div class="sensor-value"><span id="noiseVal">--</span> <small style="font-size:0.85rem;color:#94a3b8;">dB</small></div>
+      <span id="noiseBadge" class="badge badge-safe">مستوى صوت آمن</span>
+      <div class="progress-bg"><div id="noiseBar" class="progress-fill"></div></div>
+      <div class="limit-note">الحد القانوني للضوضاء: 85 dB</div>
+    </div>
+
     <!-- الحريق واللهب (5-Channel) -->
     <div class="card">
       <div class="card-header">
@@ -567,7 +585,7 @@
 
     <div class="card control-card">
       <div class="control-info">
-        <h3>💡 مخرج ريلاي 3 (إضاءة / إضافي)</h3>
+        <h3>💡 مخرج ريلاي 2 (إضاءة / إضافي)</h3>
         <span id="status_light">متوقف (OFF)</span>
       </div>
       <label class="switch">
@@ -578,7 +596,7 @@
 
     <div class="card control-card">
       <div class="control-info">
-        <h3>⚙️ مخرج ريلاي 4 (طوارئ / إضافي)</h3>
+        <h3>⚙️ مخرج ريلاي 3 (تبريد / إضافي)</h3>
         <span id="status_cooling">متوقف (OFF)</span>
       </div>
       <label class="switch">
@@ -592,7 +610,7 @@
   <div class="section-title">📋 سجل التنبيهات والمخالفات البيئية اللحظي</div>
   <div class="log-card">
     <div class="log-header">
-      <span style="font-size:0.9rem; color:var(--text-muted);">يسجّل تلقائياً أي تجاوز للحرارة أو الغاز أو CO₂ أو رصد حريق</span>
+      <span style="font-size:0.9rem; color:var(--text-muted);">يسجّل تلقائياً أي تجاوز للحرارة أو الغاز أو CO₂ أو الضوضاء أو رصد حريق</span>
       <button class="btn-clear" onclick="clearLogs()">مسح السجل</button>
     </div>
     <ul id="logList" class="log-list">
@@ -753,6 +771,7 @@
     const hum = Number(data.humidity ?? 0);
     const gas = Number(data.gas ?? 0);
     const co2 = Number(data.co2 ?? 0);
+    const noise = Number(data.noise ?? 45);
     const flame = Boolean(data.flame ?? false);
     const flameZone = Number(data.flame_zone ?? 0);
 
@@ -828,6 +847,25 @@
       co2Bar.style.background = 'var(--eco)';
     }
 
+    // الضوضاء والصوت (Sound Sensor)
+    document.getElementById('noiseVal').innerText = noise;
+    const noiseBar = document.getElementById('noiseBar');
+    const noiseBadge = document.getElementById('noiseBadge');
+    noiseBar.style.width = Math.min((noise / 110) * 100, 100) + '%';
+    if (noise >= 85) {
+      noiseBadge.className = 'badge badge-danger';
+      noiseBadge.innerText = 'تلوث سمعي! تجاوز 85 dB';
+      noiseBar.style.background = 'var(--danger)';
+    } else if (noise >= 70) {
+      noiseBadge.className = 'badge badge-warn';
+      noiseBadge.innerText = 'ضوضاء متوسطة';
+      noiseBar.style.background = 'var(--warning)';
+    } else {
+      noiseBadge.className = 'badge badge-safe';
+      noiseBadge.innerText = 'مستوى صوت آمن';
+      noiseBar.style.background = 'var(--eco)';
+    }
+
     // الحريق (5-Channel)
     const flameText = document.getElementById('flameText');
     const flameBadge = document.getElementById('flameBadge');
@@ -856,21 +894,26 @@
     if (gas >= 1200) dangers.push(`تسريب غاز/دخان (${gas} ppm)`);
     if (co2 >= 1200) dangers.push(`ارتفاع انبعاثات CO₂ (${co2} ppm)`);
     if (temp >= 40) dangers.push(`ارتفاع درجة الحرارة (${temp.toFixed(1)}°C)`);
+    if (noise >= 85) dangers.push(`تجاوز حد الضوضاء (${noise} dB)`);
+
+    const hwAutoTriggered = flame || (gas >= 1200) || (co2 >= 1200) || (temp >= 40);
 
     if (dangers.length > 0) {
       compBar.className = 'compliance-bar danger';
-      compTitle.innerText = '🚨 حالة طوارئ بيئية: ' + dangers.join(' + ');
-      compSub.innerText = 'تم تشغيل المروحة والبازر المزدوج تلقائياً لحماية المصنع';
+      compTitle.innerText = '🚨 مخالفة / طوارئ بيئية: ' + dangers.join(' + ');
+      compSub.innerText = hwAutoTriggered
+        ? 'تم تشغيل المروحة والبازر المزدوج تلقائياً لحماية المصنع'
+        : 'تم رصد تلوث سمعي وتوثيقه في سجل المخالفات البيئية';
       addIncidentLog(dangers.join(' | '));
       playBeep(950, 0.3);
-    } else if (gas >= 700 || co2 >= 700 || temp >= 33) {
+    } else if (gas >= 700 || co2 >= 700 || temp >= 33 || noise >= 70) {
       compBar.className = 'compliance-bar warn';
       compTitle.innerText = '⚠️ تنبيه وقائي: اقتراب القيم من الحد البيئي المسموح';
-      compSub.innerText = 'يُنصح بتشغيل مروحة التهوية لتجديد الهواء';
+      compSub.innerText = 'يُنصح بمراجعة التهوية ومصادر الضوضاء داخل الصالة';
     } else {
       compBar.className = 'compliance-bar';
       compTitle.innerText = '✅ المصنع مطابق للاشتراطات البيئية ومعايير السلامة';
-      compSub.innerText = 'جميع الانبعاثات ودرجات الحرارة ضمن الحدود الآمنة';
+      compSub.innerText = 'جميع الانبعاثات ودرجات الحرارة ومستويات الضوضاء ضمن الحدود الآمنة';
     }
   }
 
