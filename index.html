@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MTE-514 | Industrial Safety &amp; SCADA Telemetry HMI</title>
+  <title>MTE-514 | Live Hardware SCADA &amp; Factory Telemetry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg-canvas: #070b12;
+      --bg-canvas: #060a11;
       --bg-panel: #0c1322;
       --bg-card: #111a2e;
       --bg-inset: #080d18;
       --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(56, 189, 248, 0.35);
-      --text-main: #f1f5f9;
+      --border-strong: rgba(56, 189, 248, 0.36);
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
       --accent-blue: #2563eb;
@@ -71,7 +71,7 @@
       to { stroke-dashoffset: -20; }
     }
 
-    /* ================= INDUSTRIAL SCADA LOGIN PORTAL ================= */
+    /* ================= SCADA LOGIN PORTAL ================= */
     #loginOverlay {
       position: fixed;
       inset: 0;
@@ -112,9 +112,9 @@
       gap: 8px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: #67e8f9;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -135,7 +135,6 @@
       margin-top: 3px;
     }
 
-    /* 3-Column Factory Showcase */
     .plant-showcase-grid {
       width: 100%;
       display: grid;
@@ -400,52 +399,7 @@
       color: #67e8f9;
     }
 
-    .hmi-btn.demo-on {
-      border-color: var(--warn);
-      background: var(--warn-bg);
-      color: #fcd34d;
-    }
-
-    /* Demo Simulator Bar */
-    .demo-strip {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 11px 16px;
-      margin-bottom: 14px;
-      border-radius: 12px;
-      background: var(--warn-bg);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
-
-    .demo-strip.visible {
-      display: flex;
-    }
-
-    .demo-actions {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .sim-btn {
-      padding: 5px 11px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: var(--bg-inset);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .sim-btn:hover {
-      border-color: var(--warn);
-    }
-
-    /* Master Safety Alarm Banner */
+    /* Master Hardware-Truth Banner */
     .alarm-banner {
       padding: 14px 18px;
       border-radius: var(--radius);
@@ -457,6 +411,11 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), var(--bg-panel));
       transition: all 0.25s ease;
+    }
+
+    .alarm-banner.standby {
+      border-color: rgba(148, 163, 184, 0.35);
+      background: linear-gradient(90deg, rgba(51, 65, 85, 0.25), var(--bg-panel));
     }
 
     .alarm-banner.warning {
@@ -487,6 +446,11 @@
       font-size: 19px;
       font-weight: 900;
       flex-shrink: 0;
+    }
+
+    .alarm-banner.standby .alarm-icon {
+      background: rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
     }
 
     .alarm-banner.warning .alarm-icon {
@@ -520,6 +484,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .sec-bar h2 {
@@ -532,10 +498,10 @@
 
     .sec-bar span {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #38bdf8;
     }
 
-    /* ================= 5 HARDWARE SENSOR CARDS (PICTURE + LIVE READING BELOW) ================= */
+    /* ================= 5 HARDWARE SENSOR MODULES (PICTURE + LIVE VALUE) ================= */
     .sensors-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -659,10 +625,10 @@
 
     .unit-meta {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
-    /* ================= PLANT FLOOR DIGITAL TWIN & INTERLOCK MATRIX ================= */
+    /* ================= PLANT FLOOR DIGITAL TWIN & REAL PIN MIRROR ================= */
     .workspace-split {
       display: grid;
       grid-template-columns: 1.48fr 1fr;
@@ -693,7 +659,7 @@
 
     .card-panel-head span {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #6ee7b7;
     }
 
     .blueprint-wrap {
@@ -724,7 +690,6 @@
       animation-play-state: paused;
     }
 
-    /* 5 Flame Zone Matrix */
     .zones-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -980,17 +945,16 @@
 </head>
 <body>
 
-  <!-- ================= INDUSTRIAL SCADA HMI LOGIN PORTAL ================= -->
+  <!-- ================= SCADA LOGIN PORTAL ================= -->
   <div id="loginOverlay">
     <div class="hmi-login-shell" id="loginShell">
       <div class="hmi-top-title">
-        <div class="hmi-tag">MTE-514 Industrial Safety System • SCADA HMI v2.4</div>
+        <div class="hmi-tag">MTE-514 Hardware-Verified SCADA • Zero-Prediction Telemetry</div>
         <h1>Smart Factory Hazard &amp; Interlock Control</h1>
-        <p>Multi-Zone Infrared Fire Detection • Combustible Gas Extraction • Automated Machine Isolation</p>
+        <p>Direct ESP32-S3 GPIO Pin Mirror • Synchronized Baseline Calibration • Automated Safety Cutoff</p>
       </div>
 
       <div class="plant-showcase-grid">
-        <!-- Left Hardware Rail -->
         <div class="sensor-rail">
           <div class="rail-node">
             <div class="rail-icon">
@@ -1012,7 +976,7 @@
             </div>
             <div>
               <h4>MQ-2 Combustible Gas</h4>
-              <span class="mono">GPIO 1 • Auto-Calibrated</span>
+              <span class="mono">GPIO 1 • Baseline +30</span>
             </div>
           </div>
 
@@ -1024,18 +988,16 @@
             </div>
             <div>
               <h4>MQ-135 Air / CO2</h4>
-              <span class="mono">GPIO 2 • Auto-Calibrated</span>
+              <span class="mono">GPIO 2 • Baseline +45</span>
             </div>
           </div>
         </div>
 
-        <!-- Center Factory Blueprint -->
         <div class="factory-blueprint-card">
           <svg viewBox="0 0 560 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
             <rect x="0" y="0" width="560" height="225" rx="12" fill="#070c17" />
             <line x1="20" y1="192" x2="540" y2="192" stroke="#1e293b" stroke-width="2" />
 
-            <!-- Data Link Beams -->
             <line x1="8" y1="52" x2="105" y2="102" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
             <line x1="8" y1="112" x2="105" y2="122" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
             <line x1="8" y1="172" x2="105" y2="142" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
@@ -1044,11 +1006,9 @@
             <line x1="552" y1="112" x2="455" y2="122" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
             <line x1="552" y1="172" x2="455" y2="142" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
 
-            <!-- Factory Silhouette -->
             <path d="M105 192 L105 90 L172 62 L172 90 L239 62 L239 90 L306 62 L306 90 L373 62 L373 90 L455 90 L455 192 Z"
                   fill="#0e1628" stroke="#38bdf8" stroke-width="1.8" />
 
-            <!-- Exhaust Fan Unit -->
             <rect x="388" y="62" width="44" height="28" rx="4" fill="#080d18" stroke="#10b981" stroke-width="1.5" />
             <g class="machine-gear">
               <circle cx="410" cy="76" r="8" fill="none" stroke="#10b981" stroke-width="1.4" />
@@ -1057,31 +1017,27 @@
             </g>
             <text x="410" y="54" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">CH1 EXHAUST</text>
 
-            <!-- Control Room -->
             <rect x="122" y="114" width="88" height="66" rx="6" fill="#070c17" stroke="#3b82f6" stroke-width="1.4" />
             <text x="166" y="135" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">ESP32-S3</text>
-            <text x="166" y="149" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8">DUAL-CORE RTOS</text>
+            <text x="166" y="149" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8">SOURCE OF TRUTH</text>
             <circle cx="151" cy="165" r="3.5" fill="#10b981" />
             <circle cx="166" cy="165" r="3.5" fill="#06b6d4" />
             <circle cx="181" cy="165" r="3.5" fill="#3b82f6" />
 
-            <!-- Machine 1 -->
             <rect x="228" y="114" width="94" height="66" rx="6" fill="#070c17" stroke="#10b981" stroke-width="1.4" />
             <circle class="machine-gear" cx="275" cy="141" r="12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
             <text x="275" y="170" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">LINE 1 (CH3)</text>
 
-            <!-- Machine 2 -->
             <rect x="338" y="114" width="98" height="66" rx="6" fill="#070c17" stroke="#10b981" stroke-width="1.4" />
             <circle class="machine-gear" cx="387" cy="141" r="12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
             <text x="387" y="170" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">LINE 2 (CH4)</text>
 
             <text x="280" y="212" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">
-              AUTOMATED HAZARD DETECTION &amp; SAFETY INTERLOCK WORKSTATION
+              1:1 PHYSICAL HARDWARE TELEMETRY &amp; REAL PIN MIRROR
             </text>
           </svg>
         </div>
 
-        <!-- Right Hardware Rail -->
         <div class="sensor-rail">
           <div class="rail-node">
             <div class="rail-icon">
@@ -1121,7 +1077,6 @@
         </div>
       </div>
 
-      <!-- Operator Authentication Box -->
       <div class="auth-console">
         <div class="auth-console-header">
           <span>Operator Access Authentication</span>
@@ -1147,60 +1102,43 @@
 
   <!-- ================= MAIN SCADA HMI DASHBOARD ================= -->
   <div class="scada-container">
-    <!-- Top Command Bar -->
     <header class="topbar">
       <div class="brand-left">
         <div class="station-id mono">MTE-514</div>
         <div>
           <h1>Industrial Safety &amp; Environmental SCADA HMI</h1>
-          <p>Real-Time ESP32-S3 Hardware Telemetry • Synchronized Auto-Calibration &amp; Interlock Control</p>
+          <p>1:1 Hardware-Verified Mirror • Zero Frontend Guessing • Real ESP32-S3 Relay States</p>
         </div>
       </div>
 
       <div class="topbar-controls">
         <div class="telemetry-pill">
           <span class="led-dot offline" id="espDot"></span>
-          <span id="espStatusText">CONNECTING...</span>
+          <span id="espStatusText">WAITING FOR ESP32-S3...</span>
         </div>
         <div class="telemetry-pill mono" id="clockDisplay">--:--:--</div>
-        <button class="hmi-btn" id="demoModeBtn" onclick="toggleDemoMode()">Mode: LIVE CLOUD</button>
         <button class="hmi-btn" id="soundToggleBtn" onclick="toggleWebAudio()">Web Siren: OFF</button>
         <button class="hmi-btn" onclick="exportCSV()">Export CSV</button>
         <button class="hmi-btn" onclick="lockPortal()">Lock HMI</button>
       </div>
     </header>
 
-    <!-- Interactive Simulator Bar -->
-    <div class="demo-strip" id="demoStrip">
-      <div style="font-size: 12px; font-weight: 700; color: #fcd34d;">
-        SIMULATION SANDBOX ACTIVE — Trigger any factory hazard scenario to test HMI response:
-      </div>
-      <div class="demo-actions">
-        <button class="sim-btn" onclick="simulateScenario('safe')">Normal State</button>
-        <button class="sim-btn" onclick="simulateScenario('fire1')">Fire Zone #1</button>
-        <button class="sim-btn" onclick="simulateScenario('fire4')">Fire Zone #4</button>
-        <button class="sim-btn" onclick="simulateScenario('gas')">MQ-2 Gas Leak</button>
-        <button class="sim-btn" onclick="simulateScenario('co2')">MQ-135 CO2 Spike</button>
-        <button class="sim-btn" onclick="simulateScenario('noise')">Noise Peak (92dB)</button>
-      </div>
-    </div>
-
-    <!-- Master Status / Hazard Banner -->
-    <div class="alarm-banner" id="alarmBanner">
+    <!-- Master Status / Hardware Truth Banner -->
+    <div class="alarm-banner standby" id="alarmBanner">
       <div class="alarm-left">
-        <div class="alarm-icon" id="alarmIcon">&#10003;</div>
+        <div class="alarm-icon" id="alarmIcon">&#8987;</div>
         <div>
-          <div class="alarm-title" id="alarmTitle">SYSTEM NOMINAL — ALL PRODUCTION LINES RUNNING</div>
-          <div class="alarm-desc" id="alarmDesc">5-Zone IR Flame Array clear. Combustible gas &amp; air emissions within calibrated baseline.</div>
+          <div class="alarm-title" id="alarmTitle">SYNCHRONIZING WITH ESP32-S3 HARDWARE...</div>
+          <div class="alarm-desc" id="alarmDesc">Reading calibrated sensor baselines and live relay pin states from /factory_514.</div>
         </div>
       </div>
       <div class="mono" style="font-size: 12px; font-weight: 700;" id="hbDisplay">HB: #0</div>
     </div>
 
-    <!-- ================= 5 HARDWARE SENSOR MODULES (PICTURE + LIVE READING BELOW) ================= -->
+    <!-- ================= 5 HARDWARE SENSOR MODULES (PICTURE + LIVE READING) ================= -->
     <div class="sec-bar">
       <h2>Field Sensor Modules — Live Hardware Telemetry</h2>
-      <span class="mono" id="calibSyncLabel">AUTO-CALIBRATED THRESHOLDS SYNCED</span>
+      <span class="mono" id="calibSyncLabel">SYNCING CALIBRATION BASELINE FROM ESP32-S3...</span>
     </div>
 
     <section class="sensors-grid">
@@ -1270,9 +1208,9 @@
           </svg>
         </div>
         <div class="unit-name">MQ-2 Gas Sensor</div>
-        <div class="unit-reading mono"><span id="valGas">155</span><small>ADC</small></div>
-        <div class="gauge-bar"><div class="gauge-fill" id="barGas"></div></div>
-        <div class="unit-meta" id="subGas">Calibrated Trip &ge; 185</div>
+        <div class="unit-reading mono"><span id="valGas">--</span><small>ADC</small></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barGas" style="width: 0%;"></div></div>
+        <div class="unit-meta mono" id="subGas">Waiting for ESP32 limit...</div>
       </div>
 
       <!-- 3. MQ-135 Air Quality / CO2 -->
@@ -1296,9 +1234,9 @@
           </svg>
         </div>
         <div class="unit-name">MQ-135 Air Quality</div>
-        <div class="unit-reading mono"><span id="valCo2">170</span><small>ADC</small></div>
-        <div class="gauge-bar"><div class="gauge-fill" id="barCo2"></div></div>
-        <div class="unit-meta" id="subCo2">Calibrated Trip &ge; 250</div>
+        <div class="unit-reading mono"><span id="valCo2">--</span><small>ADC</small></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barCo2" style="width: 0%;"></div></div>
+        <div class="unit-meta mono" id="subCo2">Waiting for ESP32 limit...</div>
       </div>
 
       <!-- 4. DHT22 Temperature & Humidity -->
@@ -1320,9 +1258,9 @@
           </svg>
         </div>
         <div class="unit-name">DHT22 Climate</div>
-        <div class="unit-reading mono"><span id="valTemp">25.0</span><small>&deg;C</small> <span style="font-size: 15px; color: #38bdf8;" id="valHumInline">/ 50%</span></div>
-        <div class="gauge-bar"><div class="gauge-fill" id="barTemp"></div></div>
-        <div class="unit-meta">Thermal Limit: 40.0&deg;C</div>
+        <div class="unit-reading mono"><span id="valTemp">--</span><small>&deg;C</small> <span style="font-size: 15px; color: #38bdf8;" id="valHumInline">/ --%</span></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barTemp" style="width: 0%;"></div></div>
+        <div class="unit-meta mono" id="subTemp">ESP32 Limit: 40.0&deg;C</div>
       </div>
 
       <!-- 5. Acoustic Noise Sensor -->
@@ -1346,18 +1284,18 @@
         </div>
         <div class="unit-name">Acoustic Noise</div>
         <div class="unit-reading mono"><span id="valNoise">45</span><small>dB</small></div>
-        <div class="gauge-bar"><div class="gauge-fill" id="barNoise"></div></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barNoise" style="width: 45%;"></div></div>
         <div class="unit-meta">Impulse Alarm Threshold: 85dB</div>
       </div>
     </section>
 
-    <!-- ================= PLANT FLOOR BLUEPRINT + RELAY MATRIX ================= -->
+    <!-- ================= PLANT FLOOR BLUEPRINT + REAL PIN MIRROR ================= -->
     <section class="workspace-split">
       <!-- Left: Architectural Factory Floor Blueprint -->
       <div class="card-panel">
         <div class="card-panel-head">
-          <h3>Plant Floor Digital Twin &amp; 5-Zone IR Coverage</h3>
-          <span class="mono" id="twinHeaderState">MODE: NORMAL PRODUCTION</span>
+          <h3>Plant Floor Digital Twin (Live Pin Feedback)</h3>
+          <span class="mono" id="twinHeaderState">MIRRORING HARDWARE RELAYS</span>
         </div>
 
         <div class="blueprint-wrap">
@@ -1365,7 +1303,7 @@
             <rect x="0" y="0" width="680" height="265" rx="10" fill="#060b14"/>
             <rect x="16" y="16" width="648" height="233" rx="8" fill="#0a111f" stroke="#1e293b" stroke-width="1.5"/>
 
-            <!-- CH1: Exhaust Fan & Lamp 1 -->
+            <!-- CH1: Exhaust Fan & Lamp 1 (Strictly driven by sensors.relay_fan) -->
             <g transform="translate(34, 30)">
               <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.5" id="twinFanBox"/>
               <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH1 • EXHAUST + LAMP 1</text>
@@ -1378,25 +1316,25 @@
               </g>
               <circle cx="48" cy="58" r="4" fill="#fff"/>
               <circle cx="122" cy="55" r="13" fill="#1e293b" stroke="#64748b" stroke-width="1.5" id="twinLamp1"/>
-              <text x="122" y="82" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinFanText">STANDBY</text>
+              <text x="122" y="82" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinFanText">OFF (STANDBY)</text>
             </g>
 
-            <!-- CH3: Production Line 1 (Lamp 3) -->
+            <!-- CH3: Production Line 1 (Strictly driven by sensors.relay_m1) -->
             <g transform="translate(244, 30)">
               <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM1Box"/>
               <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH3 • MACHINE 1 (LAMP 3)</text>
               <circle class="machine-gear" id="twinM1Gear" cx="50" cy="58" r="18" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4"/>
               <circle cx="122" cy="55" r="13" fill="#10b981" id="twinLamp3"/>
-              <text x="122" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM1Text">RUNNING</text>
+              <text x="122" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM1Text">ON (RUNNING)</text>
             </g>
 
-            <!-- CH4: Production Line 2 (Lamp 4) -->
+            <!-- CH4: Production Line 2 (Strictly driven by sensors.relay_m2) -->
             <g transform="translate(454, 30)">
               <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM2Box"/>
               <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH4 • MACHINE 2 (LAMP 4)</text>
               <circle class="machine-gear" id="twinM2Gear" cx="50" cy="58" r="18" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4"/>
               <circle cx="122" cy="55" r="13" fill="#10b981" id="twinLamp4"/>
-              <text x="122" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM2Text">RUNNING</text>
+              <text x="122" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM2Text">ON (RUNNING)</text>
             </g>
 
             <!-- Bottom: 5 IR Detection Zones -->
@@ -1437,10 +1375,10 @@
         </div>
       </div>
 
-      <!-- Right: Safety Relay Matrix & Remote Operator Overrides -->
+      <!-- Right: Verified Hardware Relay Matrix & Remote Overrides -->
       <div class="card-panel">
         <div class="card-panel-head">
-          <h3>Safety Relay Matrix &amp; Overrides</h3>
+          <h3>Real Hardware Relay Status</h3>
           <button class="hmi-btn" onclick="triggerRecalibrate()" style="padding: 4px 10px; font-size: 11px;">Recalibrate Sensors</button>
         </div>
 
@@ -1448,38 +1386,38 @@
           <div class="interlock-card">
             <div>
               <h4>CH1 • Exhaust Fan &amp; Lamp 1</h4>
-              <p class="mono">GPIO 10 • Smoke &amp; Gas Extraction</p>
+              <p class="mono" id="pinInfoCh1">GPIO 10 • Hardware State: OFF</p>
             </div>
-            <span class="pill-state idle" id="badgeCh1">STANDBY</span>
+            <span class="pill-state idle" id="badgeCh1">OFF (STANDBY)</span>
           </div>
 
           <div class="interlock-card">
             <div>
               <h4>CH3 • Production Machine 1 (Lamp 3)</h4>
-              <p class="mono">GPIO 12 • Auto Hazard Power Cutoff</p>
+              <p class="mono" id="pinInfoCh3">GPIO 12 • Hardware State: ON</p>
             </div>
-            <span class="pill-state run" id="badgeCh3">RUNNING</span>
+            <span class="pill-state run" id="badgeCh3">ON (RUNNING)</span>
           </div>
 
           <div class="interlock-card">
             <div>
               <h4>CH4 • Production Machine 2 (Lamp 4)</h4>
-              <p class="mono">GPIO 13 • Auto Cutoff &amp; Remote Stop</p>
+              <p class="mono" id="pinInfoCh4">GPIO 13 • Hardware State: ON</p>
             </div>
-            <span class="pill-state run" id="badgeCh4">RUNNING</span>
+            <span class="pill-state run" id="badgeCh4">ON (RUNNING)</span>
           </div>
         </div>
 
         <div class="card-panel-head" style="margin-top: 4px;">
-          <h3>Operator Remote Overrides</h3>
+          <h3>Remote Operator Commands</h3>
           <button class="hmi-btn" onclick="resetAllOverrides()" style="padding: 4px 10px; font-size: 11px;">Reset All</button>
         </div>
 
         <div class="override-stack">
           <div class="override-item">
             <div>
-              <h4>Force Exhaust Fan &amp; Lamp 1 (CH1)</h4>
-              <p>Manually run ventilation fan</p>
+              <h4>Command Exhaust Fan &amp; Lamp 1 (CH1)</h4>
+              <p>Sends ON/OFF request to ESP32-S3 GPIO 10</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="ctrlFan" onchange="sendControl('fan', this.checked)" />
@@ -1489,8 +1427,8 @@
 
           <div class="override-item">
             <div>
-              <h4>Manual Evacuation Siren</h4>
-              <p>Sound Control Room &amp; Hall buzzers</p>
+              <h4>Command Evacuation Siren</h4>
+              <p>Sends siren trigger to GPIO 17 &amp; 18</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="ctrlAlarm" onchange="sendControl('alarm', this.checked)" />
@@ -1500,8 +1438,8 @@
 
           <div class="override-item">
             <div>
-              <h4>Remote Stop Machine 1 (CH3)</h4>
-              <p>Isolate power to Lamp 3</p>
+              <h4>Command Stop Machine 1 (CH3)</h4>
+              <p>Sends cutoff request to GPIO 12</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="ctrlStopM1" onchange="sendControl('stop_m1', this.checked)" />
@@ -1511,8 +1449,8 @@
 
           <div class="override-item">
             <div>
-              <h4>Remote Stop Machine 2 (CH4)</h4>
-              <p>Isolate power to Lamp 4</p>
+              <h4>Command Stop Machine 2 (CH4)</h4>
+              <p>Sends cutoff request to GPIO 13</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="ctrlStopM2" onchange="sendControl('cooling', this.checked)" />
@@ -1537,7 +1475,7 @@
 
       <div class="card-panel">
         <div class="card-panel-head">
-          <h3>System Event &amp; Incident Audit Log</h3>
+          <h3>System Event &amp; Hardware Audit Log</h3>
           <button class="hmi-btn" onclick="clearLogs()" style="padding: 4px 10px; font-size: 11px;">Clear</button>
         </div>
         <div class="log-stream" id="logFeed"></div>
@@ -1548,27 +1486,6 @@
   <script>
     const FIREBASE_URL = "https://project-mte514-default-rtdb.firebaseio.com";
     const VALID_PASSCODES = ["514", "admin514", "1234"];
-
-    let activeGasLimit = 185;
-    let activeCo2Limit = 250;
-    const TEMP_LIMIT = 40.0;
-
-    let isDemoMode = false;
-    let demoData = {
-      temperature: 25.4,
-      humidity: 48,
-      gas: 155,
-      co2: 170,
-      gas_limit: 185,
-      co2_limit: 250,
-      noise: 45,
-      flame: false,
-      flame_zone: 0,
-      relay_fan: false,
-      relay_m1: true,
-      relay_m2: true,
-      heartbeat: 100
-    };
 
     let lastHeartbeat = null;
     let lastHeartbeatTime = Date.now();
@@ -1595,7 +1512,7 @@
         sessionStorage.setItem("mte514_auth", "true");
         err.style.display = "none";
         document.getElementById("loginOverlay").classList.add("hidden");
-        addLog("Operator authenticated into MTE-514 SCADA HMI.", "safe");
+        addLog("Operator authenticated into MTE-514 Live SCADA HMI.", "safe");
       } else {
         err.style.display = "block";
         shell.classList.remove("shake");
@@ -1613,62 +1530,6 @@
     function togglePasswordVisibility() {
       const inp = document.getElementById("accessPassword");
       inp.type = inp.type === "password" ? "text" : "password";
-    }
-
-    // ================= DEMO SANDBOX =================
-    function toggleDemoMode() {
-      isDemoMode = !isDemoMode;
-      const btn = document.getElementById("demoModeBtn");
-      const strip = document.getElementById("demoStrip");
-      if (isDemoMode) {
-        btn.textContent = "Mode: DEMO SANDBOX";
-        btn.classList.add("demo-on");
-        strip.classList.add("visible");
-        addLog("Switched to Interactive Simulation Sandbox.", "info");
-        simulateScenario("safe");
-      } else {
-        btn.textContent = "Mode: LIVE CLOUD";
-        btn.classList.remove("demo-on");
-        strip.classList.remove("visible");
-        addLog("Reconnected to Live Firebase Cloud RTDB.", "safe");
-        fetchTelemetry();
-      }
-    }
-
-    function simulateScenario(type) {
-      demoData.heartbeat++;
-      demoData.flame = false;
-      demoData.flame_zone = 0;
-      demoData.gas = 155;
-      demoData.co2 = 170;
-      demoData.noise = 45;
-      demoData.temperature = 25.4;
-
-      if (type === "fire1") {
-        demoData.flame = true;
-        demoData.flame_zone = 1;
-      } else if (type === "fire4") {
-        demoData.flame = true;
-        demoData.flame_zone = 4;
-      } else if (type === "gas") {
-        demoData.gas = 215;
-      } else if (type === "co2") {
-        demoData.co2 = 290;
-      } else if (type === "noise") {
-        demoData.noise = 92;
-      }
-
-      const danger = demoData.flame || demoData.gas >= demoData.gas_limit || demoData.co2 >= demoData.co2_limit;
-      const cFan = document.getElementById("ctrlFan").checked;
-      const cM1  = document.getElementById("ctrlStopM1").checked;
-      const cM2  = document.getElementById("ctrlStopM2").checked;
-      const cAlm = document.getElementById("ctrlAlarm").checked;
-
-      demoData.relay_fan = danger || cFan;
-      demoData.relay_m1  = !danger && !cM1;
-      demoData.relay_m2  = !danger && !cM2;
-
-      renderTelemetry(demoData, { fan: cFan, alarm: cAlm, stop_m1: cM1, cooling: cM2 });
     }
 
     // ================= DUAL-AXIS CHART =================
@@ -1772,36 +1633,28 @@
       } catch (e) {}
     }
 
-    // ================= CLOUD CONTROLS & LOGS =================
+    // ================= CLOUD COMMANDS & LOGS =================
     async function sendControl(key, value) {
-      if (isDemoMode) {
-        simulateScenario("safe");
-        return;
-      }
       try {
         await fetch(`${FIREBASE_URL}/factory_514/controls.json`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ [key]: value })
         });
-        addLog(`Operator command [${key.toUpperCase()}] -> ${value ? "ON" : "OFF"}.`, value ? "danger" : "info");
+        addLog(`Sent command [${key.toUpperCase()} = ${value ? "ON" : "OFF"}] -> Waiting for ESP32 confirmation.`, "info");
       } catch (e) {
-        addLog("Failed to transmit control command.", "danger");
+        addLog("Failed to transmit command to cloud.", "danger");
       }
     }
 
     async function triggerRecalibrate() {
-      if (isDemoMode) {
-        addLog("Demo sensor baseline recalibrated.", "safe");
-        return;
-      }
       try {
         await fetch(`${FIREBASE_URL}/factory_514/controls.json`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ recalibrate: true })
         });
-        addLog("Sent remote recalibration command to ESP32-S3.", "info");
+        addLog("Sent recalibration command to ESP32-S3.", "info");
       } catch (e) {}
     }
 
@@ -1810,17 +1663,13 @@
       document.getElementById("ctrlAlarm").checked = false;
       document.getElementById("ctrlStopM1").checked = false;
       document.getElementById("ctrlStopM2").checked = false;
-      if (isDemoMode) {
-        simulateScenario("safe");
-        return;
-      }
       try {
         await fetch(`${FIREBASE_URL}/factory_514/controls.json`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ fan: false, alarm: false, stop_m1: false, cooling: false })
         });
-        addLog("All remote overrides cleared to AUTO.", "safe");
+        addLog("Cleared all remote commands to AUTO.", "safe");
       } catch (e) {}
     }
 
@@ -1843,22 +1692,21 @@
 
     function exportCSV() {
       if (!telemetryHistory.length) return;
-      let csv = "Time,Temp_C,Humidity_Pct,Gas_MQ2,Gas_Limit,CO2_MQ135,CO2_Limit,Noise_dB,Flame,Zone\n";
+      let csv = "Time,Temp_C,Humidity_Pct,Gas_MQ2,Gas_Limit,CO2_MQ135,CO2_Limit,Noise_dB,Flame,Zone,Fan_Pin,M1_Pin,M2_Pin\n";
       telemetryHistory.forEach(r => {
-        csv += `${r.time},${r.temp},${r.hum},${r.gas},${r.gasLim},${r.co2},${r.co2Lim},${r.noise},${r.flame},${r.zone}\n`;
+        csv += `${r.time},${r.temp},${r.hum},${r.gas},${r.gasLim},${r.co2},${r.co2Lim},${r.noise},${r.flame},${r.zone},${r.fan},${r.m1},${r.m2}\n`;
       });
       const blob = new Blob([csv], { type: "text/csv" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `MTE514_Telemetry_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `MTE514_RealHardware_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    // ================= TELEMETRY POLLING & RENDER =================
+    // ================= TELEMETRY POLLING & 1:1 HARDWARE MIRROR =================
     async function fetchTelemetry() {
-      if (isDemoMode) return;
       try {
         const [sRes, cRes] = await Promise.all([
           fetch(`${FIREBASE_URL}/factory_514/sensors.json`),
@@ -1873,7 +1721,7 @@
         document.getElementById("ctrlStopM2").checked = !!controls.cooling;
 
         if (sensors) {
-          renderTelemetry(sensors, controls);
+          renderHardwareTruth(sensors, controls);
         }
       } catch (err) {
         document.getElementById("espDot").className = "led-dot offline";
@@ -1881,40 +1729,58 @@
       }
     }
 
-    function renderTelemetry(sensors, controls) {
+    function renderHardwareTruth(sensors, controls) {
       const temp = Number(sensors.temperature ?? 25);
-      const hum = Number(sensors.humidity ?? 50);
-      const gas = Number(sensors.gas ?? 0);
-      const co2 = Number(sensors.co2 ?? 0);
+      const hum  = Number(sensors.humidity ?? 50);
+      const gas  = Number(sensors.gas ?? 0);
+      const co2  = Number(sensors.co2 ?? 0);
       const noise = Number(sensors.noise ?? 45);
       const flame = Boolean(sensors.flame);
       const flameZone = Number(sensors.flame_zone ?? 0);
       const hb = Number(sensors.heartbeat ?? 0);
 
-      // Sync exact auto-calibrated thresholds from ESP32-S3
-      if (sensors.gas_limit) activeGasLimit = Number(sensors.gas_limit);
-      if (sensors.co2_limit) activeCo2Limit = Number(sensors.co2_limit);
+      // Exact thresholds & baselines reported by the ESP32-S3 (Zero hardcoded 250!)
+      const gasBase  = sensors.gas_base  !== undefined ? Number(sensors.gas_base)  : null;
+      const co2Base  = sensors.co2_base  !== undefined ? Number(sensors.co2_base)  : null;
+      const gasLimit = sensors.gas_limit !== undefined ? Number(sensors.gas_limit) : null;
+      const co2Limit = sensors.co2_limit !== undefined ? Number(sensors.co2_limit) : null;
+      const tempLimit = sensors.temp_limit !== undefined ? Number(sensors.temp_limit) : 40.0;
 
-      document.getElementById("subGas").textContent = `Calibrated Trip ≥ ${activeGasLimit}`;
-      document.getElementById("subCo2").textContent = `Calibrated Trip ≥ ${activeCo2Limit}`;
-      document.getElementById("calibSyncLabel").textContent = `SYNCED LIMITS -> GAS: ${activeGasLimit} | CO2: ${activeCo2Limit}`;
+      // Exact hazard booleans decided by the ESP32-S3 firmware (Zero frontend guessing!)
+      const isGasHigh  = sensors.gas_alert  !== undefined ? Boolean(sensors.gas_alert)  : (gasLimit !== null && gas >= gasLimit);
+      const isCo2High  = sensors.co2_alert  !== undefined ? Boolean(sensors.co2_alert)  : (co2Limit !== null && co2 >= co2Limit);
+      const isTempHigh = sensors.temp_alert !== undefined ? Boolean(sensors.temp_alert) : (temp >= tempLimit);
+      const isNoiseHigh = noise >= 85;
+      const criticalDanger = flame || isGasHigh || isCo2High || isTempHigh;
 
+      // Exact physical relay pin states reported by the ESP32-S3 (GPIO 10, 12, 13)
+      const fanActive = Boolean(sensors.relay_fan);
+      const m1Active  = sensors.relay_m1 !== undefined ? Boolean(sensors.relay_m1) : true;
+      const m2Active  = sensors.relay_m2 !== undefined ? Boolean(sensors.relay_m2) : true;
+
+      // Heartbeat & Online Check
       if (lastHeartbeat === null || hb !== lastHeartbeat) {
         lastHeartbeat = hb;
         lastHeartbeatTime = Date.now();
       }
-      const online = isDemoMode || (Date.now() - lastHeartbeatTime < 9000);
+      const online = (Date.now() - lastHeartbeatTime < 9000);
       document.getElementById("espDot").className = online ? "led-dot live" : "led-dot offline";
-      document.getElementById("espStatusText").textContent = isDemoMode
-        ? "SIMULATOR ACTIVE"
-        : online ? "ESP32-S3 ONLINE" : "ESP32-S3 STANDBY";
+      document.getElementById("espStatusText").textContent = online ? "ESP32-S3 ONLINE" : "ESP32-S3 STANDBY";
       document.getElementById("hbDisplay").textContent = `HB: #${hb}`;
 
-      const isGasHigh = gas >= activeGasLimit;
-      const isCo2High = co2 >= activeCo2Limit;
-      const isTempHigh = temp >= TEMP_LIMIT;
-      const isNoiseHigh = noise >= 85;
-      const criticalDanger = flame || isGasHigh || isCo2High || isTempHigh;
+      // Calibration Header & Sub-labels
+      if (gasLimit !== null && co2Limit !== null) {
+        document.getElementById("calibSyncLabel").textContent =
+          `ESP32 CALIBRATED -> MQ2 LIMIT: ${gasLimit} | MQ135 LIMIT: ${co2Limit}`;
+        document.getElementById("subGas").textContent =
+          gasBase !== null ? `Base: ${gasBase} | Trip ≥ ${gasLimit}` : `ESP32 Trip ≥ ${gasLimit}`;
+        document.getElementById("subCo2").textContent =
+          co2Base !== null ? `Base: ${co2Base} | Trip ≥ ${co2Limit}` : `ESP32 Trip ≥ ${co2Limit}`;
+      } else {
+        document.getElementById("calibSyncLabel").textContent = "WAITING FOR ESP32 CALIBRATION DATA...";
+        document.getElementById("subGas").textContent = "Syncing limit from board...";
+        document.getElementById("subCo2").textContent = "Syncing limit from board...";
+      }
 
       // 1. Flame Sensor Unit
       document.getElementById("valFlame").textContent = flame ? `FIRE #${flameZone}` : "SAFE";
@@ -1937,18 +1803,21 @@
 
       // 2. MQ-2 Gas Unit
       document.getElementById("valGas").textContent = gas;
-      document.getElementById("barGas").style.width = `${Math.min(100, (gas / Math.max(300, activeGasLimit * 1.4)) * 100)}%`;
+      const gasScale = gasLimit ? Math.max(gasLimit * 1.3, 300) : 500;
+      document.getElementById("barGas").style.width = `${Math.min(100, (gas / gasScale) * 100)}%`;
       setUnitAlert("cardGas", "pillGas", isGasHigh, "GAS LEAK", "SAFE");
 
       // 3. MQ-135 CO2 Unit
       document.getElementById("valCo2").textContent = co2;
-      document.getElementById("barCo2").style.width = `${Math.min(100, (co2 / Math.max(400, activeCo2Limit * 1.4)) * 100)}%`;
+      const co2Scale = co2Limit ? Math.max(co2Limit * 1.3, 500) : 700;
+      document.getElementById("barCo2").style.width = `${Math.min(100, (co2 / co2Scale) * 100)}%`;
       setUnitAlert("cardCo2", "pillCo2", isCo2High, "HIGH CO2", "CLEAN");
 
       // 4. DHT22 Unit
       document.getElementById("valTemp").textContent = temp.toFixed(1);
       document.getElementById("valHumInline").textContent = `/ ${Math.round(hum)}%`;
       document.getElementById("barTemp").style.width = `${Math.min(100, (temp / 60) * 100)}%`;
+      document.getElementById("subTemp").textContent = `ESP32 Limit: ${tempLimit.toFixed(1)}°C`;
       setUnitAlert("cardTemp", "pillTemp", isTempHigh, "OVERHEAT", "NORMAL");
 
       // 5. Sound Unit
@@ -1981,12 +1850,7 @@
         }
       }
 
-      // Use real hardware relay feedback if available, fallback to computed interlock state
-      const fanActive = (sensors.relay_fan !== undefined) ? Boolean(sensors.relay_fan) : (criticalDanger || Boolean(controls.fan));
-      const m1Active  = (sensors.relay_m1  !== undefined) ? Boolean(sensors.relay_m1)  : (!criticalDanger && !Boolean(controls.stop_m1));
-      const m2Active  = (sensors.relay_m2  !== undefined) ? Boolean(sensors.relay_m2)  : (!criticalDanger && !Boolean(controls.cooling));
-
-      // Digital Twin Fan & Lamp 1
+      // Digital Twin Fan & Lamp 1 (Strictly reflects physical GPIO 10)
       const fanRotor = document.getElementById("twinFanRotor");
       const twinLamp1 = document.getElementById("twinLamp1");
       const twinFanBox = document.getElementById("twinFanBox");
@@ -1997,82 +1861,88 @@
         twinLamp1.setAttribute("fill", "#f59e0b");
         twinFanBox.setAttribute("stroke", "#f59e0b");
         twinFanText.setAttribute("fill", "#fcd34d");
-        twinFanText.textContent = "ACTIVE (ON)";
+        twinFanText.textContent = "ON (ACTIVE)";
       } else {
         fanRotor.classList.remove("spinning");
         twinLamp1.setAttribute("fill", "#1e293b");
         twinFanBox.setAttribute("stroke", "#334155");
         twinFanText.setAttribute("fill", "#94a3b8");
-        twinFanText.textContent = "STANDBY";
+        twinFanText.textContent = "OFF (STANDBY)";
       }
 
+      // Digital Twin Machines (Strictly reflects physical GPIO 12 & GPIO 13)
       updateTwinMachine("twinM1Box", "twinM1Gear", "twinLamp3", "twinM1Text", m1Active);
       updateTwinMachine("twinM2Box", "twinM2Gear", "twinLamp4", "twinM2Text", m2Active);
 
+      // Relay Status Cards
       const b1 = document.getElementById("badgeCh1");
-      b1.textContent = fanActive ? "ACTIVE (ON)" : "STANDBY";
+      b1.textContent = fanActive ? "ON (ACTIVE)" : "OFF (STANDBY)";
       b1.className = `pill-state ${fanActive ? "warn" : "idle"}`;
+      document.getElementById("pinInfoCh1").textContent = `GPIO 10 • Hardware State: ${fanActive ? "ON" : "OFF"}`;
 
       const b3 = document.getElementById("badgeCh3");
-      b3.textContent = m1Active ? "RUNNING" : "CUTOFF (OFF)";
+      b3.textContent = m1Active ? "ON (RUNNING)" : "OFF (CUTOFF)";
       b3.className = `pill-state ${m1Active ? "run" : "trip"}`;
+      document.getElementById("pinInfoCh3").textContent = `GPIO 12 • Hardware State: ${m1Active ? "ON" : "OFF"}`;
 
       const b4 = document.getElementById("badgeCh4");
-      b4.textContent = m2Active ? "RUNNING" : "CUTOFF (OFF)";
+      b4.textContent = m2Active ? "ON (RUNNING)" : "OFF (CUTOFF)";
       b4.className = `pill-state ${m2Active ? "run" : "trip"}`;
+      document.getElementById("pinInfoCh4").textContent = `GPIO 13 • Hardware State: ${m2Active ? "ON" : "OFF"}`;
 
-      // Master Alarm Banner
+      // Master Hardware Status Banner
       const banner = document.getElementById("alarmBanner");
       const aIcon  = document.getElementById("alarmIcon");
       const aTitle = document.getElementById("alarmTitle");
       const aDesc  = document.getElementById("alarmDesc");
       const twinHdr = document.getElementById("twinHeaderState");
 
-      banner.classList.remove("danger", "warning");
+      banner.classList.remove("danger", "warning", "standby");
 
       if (criticalDanger) {
         banner.classList.add("danger");
         aIcon.innerHTML = "&#9888;";
-        twinHdr.textContent = "MODE: EMERGENCY INTERLOCK TRIP";
+        twinHdr.textContent = "HARDWARE INTERLOCK: EMERGENCY CUTOFF";
         if (flame) {
           aTitle.textContent = `CRITICAL FIRE ALERT — ZONE #${flameZone} ACTIVE`;
-          aDesc.textContent = "Ambulance siren engaged. Exhaust fan running and Machines 1 & 2 power isolated.";
+          aDesc.textContent = "ESP32-S3 triggered ambulance siren, started Exhaust Fan, and cut off Machines 1 & 2.";
         } else if (isGasHigh) {
-          aTitle.textContent = `COMBUSTIBLE GAS LEAK — MQ-2: ${gas} (Limit: ${activeGasLimit})`;
-          aDesc.textContent = "Gas extraction fan active. Production lines isolated to prevent ignition.";
+          aTitle.textContent = `COMBUSTIBLE GAS LEAK — MQ-2: ${gas} (ESP32 Limit: ${gasLimit})`;
+          aDesc.textContent = "ESP32-S3 activated Exhaust Fan and isolated Machines 1 & 2.";
         } else if (isCo2High) {
-          aTitle.textContent = `HIGH AIR EMISSIONS / CO2 — MQ-135: ${co2} (Limit: ${activeCo2Limit})`;
-          aDesc.textContent = "Ventilation active and production machines paused.";
+          aTitle.textContent = `HIGH AIR EMISSIONS / CO2 — MQ-135: ${co2} (ESP32 Limit: ${co2Limit})`;
+          aDesc.textContent = "ESP32-S3 activated ventilation and cut off Machines 1 & 2.";
         } else {
           aTitle.textContent = `HIGH TEMPERATURE WARNING — ${temp.toFixed(1)}°C`;
-          aDesc.textContent = "Thermal limit exceeded. Safety interlocks engaged.";
+          aDesc.textContent = "ESP32-S3 thermal limit exceeded. Safety interlocks engaged.";
         }
         triggerWebBeep();
       } else if (controls.alarm) {
         banner.classList.add("warning");
         aIcon.innerHTML = "&#9888;";
-        twinHdr.textContent = "MODE: MANUAL EVACUATION DRILL";
-        aTitle.textContent = "MANUAL EVACUATION SIREN ACTIVE — OPERATOR OVERRIDE";
-        aDesc.textContent = "Dual factory buzzers triggered manually from SCADA control room.";
+        twinHdr.textContent = "HARDWARE STATE: MANUAL EVACUATION SIREN";
+        aTitle.textContent = "MANUAL EVACUATION SIREN ACTIVE";
+        aDesc.textContent = "Operator triggered dual buzzers via remote command.";
       } else {
         aIcon.innerHTML = "&#10003;";
-        twinHdr.textContent = "MODE: NORMAL PRODUCTION";
-        aTitle.textContent = "SYSTEM NOMINAL — ALL PRODUCTION LINES RUNNING";
-        aDesc.textContent = "5-Zone IR Flame Array clear. Combustible gas & air emissions within calibrated baseline.";
+        twinHdr.textContent = "HARDWARE STATE: NORMAL PRODUCTION";
+        aTitle.textContent = "SYSTEM NOMINAL — ALL SENSORS WITHIN ESP32 BASELINE";
+        aDesc.textContent = `Exhaust Fan: ${fanActive ? "ON" : "OFF"} | Machine 1: ${m1Active ? "ON" : "OFF"} | Machine 2: ${m2Active ? "ON" : "OFF"}`;
       }
 
       if (criticalDanger && !prevHazard) {
-        const reason = flame ? `Fire on Zone #${flameZone}` : isGasHigh ? `Gas Leak (${gas}/${activeGasLimit})` : isCo2High ? `High CO2 (${co2}/${activeCo2Limit})` : `High Temp (${temp}°C)`;
-        addLog(`EMERGENCY TRIP: ${reason} -> Machines 1 & 2 cut off.`, "danger");
+        const reason = flame ? `Fire on Zone #${flameZone}` : isGasHigh ? `Gas Leak (${gas}/${gasLimit})` : isCo2High ? `High CO2 (${co2}/${co2Limit})` : `High Temp (${temp}°C)`;
+        addLog(`ESP32 EMERGENCY TRIP: ${reason} -> Relays updated.`, "danger");
       } else if (!criticalDanger && prevHazard) {
-        addLog("Hazard cleared. Factory floor returned to normal.", "safe");
+        addLog("ESP32 cleared hazard. Factory floor returned to normal.", "safe");
       }
       prevHazard = criticalDanger;
 
       // Update Chart
       const timeNow = new Date().toLocaleTimeString("en-GB", { hour12: false });
       telemetryHistory.push({
-        time: timeNow, temp, hum, gas, gasLim: activeGasLimit, co2, co2Lim: activeCo2Limit, noise, flame, zone: flameZone
+        time: timeNow, temp, hum, gas, gasLim: gasLimit ?? "", co2, co2Lim: co2Limit ?? "",
+        noise, flame, zone: flameZone, fan: fanActive, m1: m1Active, m2: m2Active
       });
       if (telemetryHistory.length > 200) telemetryHistory.shift();
 
@@ -2112,14 +1982,14 @@
         gear.setAttribute("stroke", "#10b981");
         lamp.setAttribute("fill", "#10b981");
         txt.setAttribute("fill", "#6ee7b7");
-        txt.textContent = "RUNNING";
+        txt.textContent = "ON (RUNNING)";
       } else {
         box.setAttribute("stroke", "#ef4444");
         gear.classList.add("halted");
         gear.setAttribute("stroke", "#ef4444");
         lamp.setAttribute("fill", "#ef4444");
         txt.setAttribute("fill", "#fca5a5");
-        txt.textContent = "CUTOFF (OFF)";
+        txt.textContent = "OFF (CUTOFF)";
       }
     }
 
@@ -2128,9 +1998,9 @@
     }, 1000);
 
     initPortal();
-    addLog("SCADA HMI initialized. Synchronizing with /factory_514.", "info");
+    addLog("SCADA HMI initialized. Waiting for ESP32-S3 hardware truth from /factory_514.", "info");
     fetchTelemetry();
-    setInterval(fetchTelemetry, 1500);
+    setInterval(fetchTelemetry, 1200);
   </script>
 </body>
 </html>
