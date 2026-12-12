@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MTE-514 | Smart Factory Safety &amp; SCADA Portal</title>
+  <title>MTE-514 | Industrial Safety &amp; SCADA Telemetry HMI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg-base: #060a13;
-      --bg-surface: #0d1424;
-      --bg-card: #111b30;
-      --bg-card-alt: #16223b;
-      --border: rgba(148, 163, 184, 0.15);
-      --border-hi: rgba(56, 189, 248, 0.4);
-      --text-main: #f8fafc;
+      --bg-canvas: #070b12;
+      --bg-panel: #0c1322;
+      --bg-card: #111a2e;
+      --bg-inset: #080d18;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
-      --blue: #3b82f6;
-      --cyan: #06b6d4;
+      --accent-blue: #2563eb;
+      --accent-cyan: #06b6d4;
       --safe: #10b981;
-      --safe-soft: rgba(16, 185, 129, 0.15);
+      --safe-bg: rgba(16, 185, 129, 0.14);
       --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.16);
+      --warn-bg: rgba(245, 158, 11, 0.15);
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.18);
-      --radius: 16px;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+      --radius: 14px;
     }
 
     * {
@@ -38,10 +38,11 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
+      background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.12), transparent 38%),
-        radial-gradient(circle at 88% 90%, rgba(6, 182, 212, 0.1), transparent 38%);
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.45;
@@ -51,44 +52,39 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    @keyframes spinSlow {
+    @keyframes spinTurbine {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    @keyframes spinFast {
+    @keyframes spinGear {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    @keyframes pulseGlow {
+    @keyframes pulseLed {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.2); }
+      50% { opacity: 0.4; transform: scale(1.22); }
     }
 
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -24; }
+    @keyframes telemetryFlow {
+      to { stroke-dashoffset: -20; }
     }
 
-    @keyframes flameFlicker {
-      0%, 100% { transform: scaleY(1) translateY(0); }
-      50% { transform: scaleY(1.15) translateY(-2px); }
-    }
-
-    /* ================= IMMERSIVE FACTORY LOGIN PORTAL ================= */
+    /* ================= INDUSTRIAL SCADA LOGIN PORTAL ================= */
     #loginOverlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
       background:
-        radial-gradient(circle at 50% 25%, rgba(37, 99, 235, 0.22), transparent 55%),
-        linear-gradient(180deg, #04070f 0%, #091122 100%);
+        radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.18), transparent 55%),
+        #050810;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       overflow-y: auto;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     #loginOverlay.hidden {
@@ -97,155 +93,162 @@
       pointer-events: none;
     }
 
-    .portal-stage {
+    .hmi-login-shell {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1160px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
     }
 
-    .portal-header {
+    .hmi-top-title {
       text-align: center;
     }
 
-    .portal-pill {
+    .hmi-tag {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #93c5fd;
-      font-size: 12px;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #67e8f9;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .portal-header h1 {
-      font-size: 30px;
-      font-weight: 900;
+    .hmi-top-title h1 {
+      font-size: 28px;
+      font-weight: 800;
       letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff, #7dd3fc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #f8fafc;
     }
 
-    .portal-header p {
+    .hmi-top-title p {
+      font-size: 13px;
       color: var(--text-muted);
-      font-size: 14px;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
-    /* 3-Column Factory Showcase: Left Sensors | Factory Center | Right Sensors */
-    .factory-hero-grid {
+    /* 3-Column Factory Showcase */
+    .plant-showcase-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 230px 1fr 230px;
-      gap: 18px;
+      grid-template-columns: 235px 1fr 235px;
+      gap: 16px;
       align-items: center;
     }
 
-    .side-sensors-col {
+    .sensor-rail {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .mini-sensor-badge {
-      background: rgba(15, 23, 42, 0.85);
+    .rail-node {
+      background: rgba(17, 26, 46, 0.9);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      backdrop-filter: blur(12px);
-      transition: transform 0.2s, border-color 0.2s;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    .mini-sensor-badge:hover {
+    .rail-node:hover {
+      border-color: var(--border-strong);
       transform: translateY(-2px);
-      border-color: var(--border-hi);
     }
 
-    .mini-sensor-icon {
-      width: 42px;
-      height: 42px;
+    .rail-icon {
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: rgba(30, 41, 59, 0.9);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .mini-sensor-badge h4 {
+    .rail-node h4 {
       font-size: 13px;
       font-weight: 700;
       color: #f1f5f9;
     }
 
-    .mini-sensor-badge span {
+    .rail-node span {
       font-size: 11px;
       color: #38bdf8;
       display: block;
     }
 
-    .factory-center-visual {
-      background: rgba(13, 20, 36, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(14, 165, 233, 0.08);
+    .factory-blueprint-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
 
-    /* Login Access Bar */
-    .login-dock {
+    .auth-console {
       width: 100%;
       max-width: 520px;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(18px);
+      background: var(--bg-panel);
       border: 1px solid rgba(59, 130, 246, 0.35);
-      border-radius: 20px;
-      padding: 24px 28px;
+      border-radius: 16px;
+      padding: 22px 26px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    .login-dock-row {
+    .auth-console-header {
       display: flex;
-      gap: 10px;
+      justify-content: space-between;
       align-items: center;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
-    .pass-input-box {
+    .auth-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pass-field {
       position: relative;
       flex: 1;
     }
 
-    .pass-input-box input {
+    .pass-field input {
       width: 100%;
-      padding: 14px 44px 14px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: #060a13;
+      padding: 13px 42px 13px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: var(--bg-inset);
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       outline: none;
     }
 
-    .pass-input-box input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    .pass-field input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
     }
 
-    .eye-btn {
+    .eye-toggle {
       position: absolute;
-      right: 12px;
+      right: 11px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
@@ -256,133 +259,129 @@
       place-items: center;
     }
 
-    .unlock-btn {
-      padding: 14px 24px;
+    .auth-submit {
+      padding: 13px 22px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
       transition: transform 0.15s;
     }
 
-    .unlock-btn:hover {
+    .auth-submit:hover {
       transform: translateY(-1px);
     }
 
-    .login-error {
+    .auth-error {
       margin-top: 10px;
-      font-size: 12px;
-      color: #fca5a5;
-      background: var(--danger-soft);
-      border: 1px solid rgba(239, 68, 68, 0.4);
       padding: 8px 12px;
       border-radius: 8px;
+      background: var(--danger-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 12px;
       display: none;
       text-align: center;
     }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25%, 75% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
+      25%, 75% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
     }
     .shake { animation: shake 0.35s ease; }
 
-    /* ================= MAIN SCADA DASHBOARD ================= */
-    .dashboard-shell {
+    /* ================= MAIN SCADA WORKSPACE ================= */
+    .scada-container {
       max-width: 1480px;
       margin: 0 auto;
-      padding: 18px 22px 48px;
+      padding: 16px 20px 44px;
     }
 
-    /* Header Bar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 14px 20px;
-      background: var(--bg-surface);
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .brand-cluster {
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #06b6d4);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 15px;
+    .station-id {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      font-weight: 800;
+      font-size: 14px;
       color: #fff;
+      letter-spacing: 0.04em;
     }
 
-    .brand-cluster h1 {
-      font-size: 18px;
+    .brand-left h1 {
+      font-size: 17px;
       font-weight: 800;
     }
 
-    .brand-cluster p {
+    .brand-left p {
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    .header-actions {
+    .topbar-controls {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .pill-chip {
+    .telemetry-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 7px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #080d19;
+      background: var(--bg-inset);
       border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
     }
 
-    .status-dot {
-      width: 9px;
-      height: 9px;
+    .led-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--safe);
-      box-shadow: 0 0 10px var(--safe);
+      box-shadow: 0 0 8px var(--safe);
     }
 
-    .status-dot.offline {
+    .led-dot.offline {
       background: var(--warn);
-      box-shadow: 0 0 10px var(--warn);
+      box-shadow: 0 0 8px var(--warn);
     }
 
-    .status-dot.live {
-      animation: pulseGlow 1.5s infinite;
+    .led-dot.live {
+      animation: pulseLed 1.5s infinite;
     }
 
-    .action-btn {
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(30, 41, 59, 0.6);
+    .hmi-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(30, 41, 59, 0.55);
       color: var(--text-main);
       font-size: 12px;
       font-weight: 700;
@@ -390,470 +389,476 @@
       transition: all 0.2s;
     }
 
-    .action-btn:hover {
-      border-color: var(--cyan);
+    .hmi-btn:hover {
+      border-color: var(--accent-cyan);
       background: rgba(30, 41, 59, 0.95);
     }
 
-    .action-btn.active {
-      border-color: var(--cyan);
-      background: rgba(6, 182, 212, 0.18);
+    .hmi-btn.active {
+      border-color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.16);
       color: #67e8f9;
     }
 
-    .action-btn.demo-active {
+    .hmi-btn.demo-on {
       border-color: var(--warn);
-      background: var(--warn-soft);
+      background: var(--warn-bg);
       color: #fcd34d;
     }
 
-    /* Demo Simulator Bar (Hidden unless Demo Mode active) */
-    .demo-bar {
+    /* Demo Simulator Bar */
+    .demo-strip {
       display: none;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 12px 18px;
-      margin-bottom: 16px;
-      border-radius: 14px;
-      background: rgba(245, 158, 11, 0.12);
+      padding: 11px 16px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      background: var(--warn-bg);
       border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
-    .demo-bar.visible {
+    .demo-strip.visible {
       display: flex;
     }
 
-    .demo-btns {
+    .demo-actions {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
-    .demo-trigger {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: #0f172a;
+    .sim-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: var(--bg-inset);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .demo-trigger:hover {
+    .sim-btn:hover {
       border-color: var(--warn);
     }
 
-    /* Emergency Banner */
-    .alert-banner {
-      padding: 15px 20px;
+    /* Master Safety Alarm Banner */
+    .alarm-banner {
+      padding: 14px 18px;
       border-radius: var(--radius);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       border: 1px solid rgba(16, 185, 129, 0.35);
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(13, 20, 36, 0.95));
-      transition: all 0.3s ease;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), var(--bg-panel));
+      transition: all 0.25s ease;
     }
 
-    .alert-banner.danger {
+    .alarm-banner.warning {
+      border-color: rgba(245, 158, 11, 0.75);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), var(--bg-panel));
+    }
+
+    .alarm-banner.danger {
       border-color: rgba(239, 68, 68, 0.85);
-      background: linear-gradient(90deg, rgba(220, 38, 38, 0.35), rgba(127, 29, 29, 0.5));
-      box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.32), rgba(127, 29, 29, 0.45));
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.25);
     }
 
-    .banner-left {
+    .alarm-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
-    .banner-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.22);
+    .alarm-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.2);
       color: #6ee7b7;
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       flex-shrink: 0;
     }
 
-    .alert-banner.danger .banner-badge {
+    .alarm-banner.warning .alarm-icon {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fcd34d;
+    }
+
+    .alarm-banner.danger .alarm-icon {
       background: rgba(239, 68, 68, 0.35);
       color: #fecaca;
     }
 
-    .banner-title {
-      font-size: 15px;
+    .alarm-title {
+      font-size: 14px;
       font-weight: 800;
+      letter-spacing: 0.01em;
     }
 
-    .banner-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .alert-banner.danger .banner-sub {
-      color: #fecaca;
-    }
-
-    /* ================= HARDWARE SENSOR CARDS (PICTURE + VALUE UNDERNEATH) ================= */
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .section-heading h2 {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: #cbd5e1;
-    }
-
-    .section-heading span {
+    .alarm-desc {
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    .sensor-gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
-      margin-bottom: 22px;
+    .alarm-banner.danger .alarm-desc {
+      color: #fecaca;
     }
 
-    .hw-sensor-card {
+    /* Section Header */
+    .sec-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .sec-bar h2 {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
+    }
+
+    .sec-bar span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ================= 5 HARDWARE SENSOR CARDS (PICTURE + LIVE READING BELOW) ================= */
+    .sensors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .sensor-unit {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      position: relative;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
-    .hw-sensor-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-hi);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    .sensor-unit:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
 
-    .hw-sensor-card.critical {
+    .sensor-unit.alert {
       border-color: var(--danger);
       background: linear-gradient(180deg, rgba(239, 68, 68, 0.2), var(--bg-card));
-      box-shadow: 0 0 24px rgba(239, 68, 68, 0.28);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.25);
     }
 
-    .hw-card-top {
+    .unit-head {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
-    .hw-pin-tag {
+    .gpio-chip {
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #94a3b8;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-inset);
+      color: var(--text-muted);
       border: 1px solid var(--border);
     }
 
-    .hw-status-pill {
+    .state-chip {
       font-size: 10px;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
-      background: var(--safe-soft);
+      background: var(--safe-bg);
       color: #6ee7b7;
     }
 
-    .hw-sensor-card.critical .hw-status-pill {
-      background: var(--danger-soft);
+    .sensor-unit.alert .state-chip {
+      background: var(--danger-bg);
       color: #fca5a5;
     }
 
-    /* Sensor Hardware Picture Box */
-    .hw-visual-box {
+    .pcb-frame {
       width: 100%;
-      height: 112px;
-      border-radius: 12px;
-      background: radial-gradient(circle at center, #172544 0%, #0a101f 100%);
+      height: 104px;
+      border-radius: 10px;
+      background: radial-gradient(circle at center, #16233f 0%, #070c17 100%);
       border: 1px solid rgba(148, 163, 184, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      padding: 8px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      padding: 6px;
     }
 
-    .hw-sensor-title {
+    .unit-name {
       font-size: 13px;
       font-weight: 700;
       color: #e2e8f0;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    /* Live Value Directly Underneath Sensor Picture */
-    .hw-live-value {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #ffffff;
+    .unit-reading {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
       line-height: 1.15;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
-    .hw-live-value small {
-      font-size: 13px;
+    .unit-reading small {
+      font-size: 12px;
       font-weight: 700;
       color: #38bdf8;
       margin-left: 3px;
     }
 
-    .hw-sensor-card.critical .hw-live-value {
+    .sensor-unit.alert .unit-reading {
       color: #fca5a5;
     }
 
-    .hw-meter {
+    .gauge-bar {
       width: 100%;
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
-      background: #070b14;
+      background: var(--bg-inset);
       overflow: hidden;
       margin-bottom: 6px;
     }
 
-    .hw-meter-fill {
+    .gauge-fill {
       height: 100%;
       width: 30%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
       transition: width 0.35s ease;
     }
 
-    .hw-sensor-card.critical .hw-meter-fill {
+    .sensor-unit.alert .gauge-fill {
       background: linear-gradient(90deg, #ef4444, #f97316);
     }
 
-    .hw-sub-note {
+    .unit-meta {
       font-size: 11px;
       color: var(--text-dim);
     }
 
-    /* ================= INTERACTIVE FACTORY FLOOR + RELAY CONTROLS ================= */
-    .main-grid {
+    /* ================= PLANT FLOOR DIGITAL TWIN & INTERLOCK MATRIX ================= */
+    .workspace-split {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 20px;
-      margin-bottom: 20px;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
     }
 
-    .panel {
+    .card-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
     }
 
-    .panel-header {
+    .card-panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .panel-header h3 {
-      font-size: 16px;
+    .card-panel-head h3 {
+      font-size: 15px;
       font-weight: 800;
     }
 
-    .panel-header span {
-      font-size: 12px;
+    .card-panel-head span {
+      font-size: 11px;
       color: var(--text-muted);
     }
 
-    /* Interactive Digital Twin Factory Container */
-    .twin-canvas-box {
+    .blueprint-wrap {
       width: 100%;
-      border-radius: 14px;
-      background: #070c17;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      padding: 12px;
-      margin-bottom: 16px;
+      border-radius: 12px;
+      background: var(--bg-inset);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 10px;
+      margin-bottom: 14px;
     }
 
-    .fan-blades-spin {
+    .turbine-rotor {
       transform-origin: center;
       transform-box: fill-box;
     }
 
-    .fan-blades-spin.running {
-      animation: spinFast 0.45s linear infinite;
+    .turbine-rotor.spinning {
+      animation: spinTurbine 0.45s linear infinite;
     }
 
-    .gear-spin {
+    .machine-gear {
       transform-origin: center;
       transform-box: fill-box;
-      animation: spinSlow 3.5s linear infinite;
+      animation: spinGear 3.2s linear infinite;
     }
 
-    .gear-spin.stopped {
+    .machine-gear.halted {
       animation-play-state: paused;
     }
 
-    /* 5 Flame Zone Pills */
-    .zone-strip {
+    /* 5 Flame Zone Matrix */
+    .zones-row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
-    .zone-chip {
-      background: #091020;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 12px;
-      padding: 10px 8px;
+    .zone-tile {
+      background: var(--bg-inset);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 10px;
+      padding: 9px 6px;
       text-align: center;
       transition: all 0.25s;
     }
 
-    .zone-chip .z-dot {
-      width: 10px;
-      height: 10px;
+    .zone-tile .dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--safe);
-      margin: 0 auto 6px;
+      margin: 0 auto 5px;
       box-shadow: 0 0 8px var(--safe);
     }
 
-    .zone-chip .z-title {
-      font-size: 12px;
+    .zone-tile .lbl {
+      font-size: 11px;
       font-weight: 800;
     }
 
-    .zone-chip .z-stat {
+    .zone-tile .st {
       font-size: 10px;
       font-weight: 700;
       color: #6ee7b7;
     }
 
-    .zone-chip.fire {
+    .zone-tile.fire {
       background: rgba(239, 68, 68, 0.22);
       border-color: var(--danger);
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.3);
     }
 
-    .zone-chip.fire .z-dot {
+    .zone-tile.fire .dot {
       background: var(--danger);
       box-shadow: 0 0 12px var(--danger);
-      animation: pulseGlow 0.5s infinite;
+      animation: pulseLed 0.5s infinite;
     }
 
-    .zone-chip.fire .z-stat {
+    .zone-tile.fire .st {
       color: #fca5a5;
     }
 
-    /* Relay Status & Interactive Controls */
-    .relay-cards {
+    /* Relay Interlock List */
+    .interlock-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 16px;
     }
 
-    .relay-row {
+    .interlock-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: #0a1120;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--bg-inset);
       border: 1px solid var(--border);
     }
 
-    .relay-row h4 {
+    .interlock-card h4 {
       font-size: 13px;
       font-weight: 700;
     }
 
-    .relay-row p {
+    .interlock-card p {
       font-size: 11px;
       color: var(--text-muted);
     }
 
-    .badge-state {
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 11px;
+    .pill-state {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.04em;
     }
 
-    .badge-state.on-safe {
-      background: var(--safe-soft);
+    .pill-state.run {
+      background: var(--safe-bg);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .badge-state.off-standby {
+    .pill-state.idle {
       background: rgba(148, 163, 184, 0.12);
       color: #cbd5e1;
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.24);
     }
 
-    .badge-state.on-warn {
-      background: var(--warn-soft);
+    .pill-state.warn {
+      background: var(--warn-bg);
       color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
-    .badge-state.off-trip {
-      background: var(--danger-soft);
+    .pill-state.trip {
+      background: var(--danger-bg);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.5);
     }
 
-    .toggle-list {
+    /* Remote Operator Switches */
+    .override-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .toggle-item {
+    .override-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 15px;
-      border-radius: 12px;
-      background: rgba(6, 10, 19, 0.7);
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(8, 13, 24, 0.72);
       border: 1px solid var(--border);
     }
 
-    .toggle-item h4 {
-      font-size: 13px;
+    .override-item h4 {
+      font-size: 12px;
       font-weight: 700;
     }
 
-    .toggle-item p {
+    .override-item p {
       font-size: 11px;
       color: var(--text-muted);
     }
@@ -861,8 +866,8 @@
     .switch {
       position: relative;
       display: inline-block;
-      width: 48px;
-      height: 26px;
+      width: 44px;
+      height: 24px;
       flex-shrink: 0;
     }
 
@@ -879,24 +884,24 @@
       background: #1e293b;
       border: 1px solid rgba(148, 163, 184, 0.3);
       border-radius: 999px;
-      transition: 0.25s;
+      transition: 0.22s;
     }
 
     .slider::before {
       content: "";
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       left: 3px;
       bottom: 3px;
       background: #cbd5e1;
       border-radius: 50%;
-      transition: 0.25s;
+      transition: 0.22s;
     }
 
     input:checked + .slider {
-      background: var(--blue);
-      border-color: var(--blue);
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
     }
 
     input:checked + .slider.danger {
@@ -905,95 +910,69 @@
     }
 
     input:checked + .slider::before {
-      transform: translateX(22px);
+      transform: translateX(20px);
       background: #fff;
     }
 
-    /* ================= BOTTOM CHARTS & LOGS ================= */
-    .bottom-grid {
+    /* ================= BOTTOM ANALYTICS & INCIDENT LOG ================= */
+    .bottom-split {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
     }
 
-    .chart-box {
+    .chart-container {
       position: relative;
-      height: 230px;
+      height: 235px;
       width: 100%;
     }
 
-    .threshold-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .th-field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    .th-field input {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: #060a13;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .log-feed {
-      max-height: 145px;
+    .log-stream {
+      max-height: 235px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
 
-    .log-entry {
+    .log-row {
       padding: 8px 11px;
-      border-radius: 9px;
-      background: #091020;
-      border-left: 3px solid var(--blue);
+      border-radius: 8px;
+      background: var(--bg-inset);
+      border-left: 3px solid var(--accent-blue);
       font-size: 12px;
       display: flex;
       gap: 8px;
     }
 
-    .log-entry.danger {
+    .log-row.danger {
       border-left-color: var(--danger);
       background: rgba(239, 68, 68, 0.12);
     }
 
-    .log-entry.safe {
+    .log-row.safe {
       border-left-color: var(--safe);
     }
 
-    @media (max-width: 1200px) {
-      .sensor-gallery-grid {
+    @media (max-width: 1220px) {
+      .sensors-grid {
         grid-template-columns: repeat(3, 1fr);
       }
-      .main-grid, .bottom-grid {
+      .workspace-split, .bottom-split {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 900px) {
-      .factory-hero-grid {
+      .plant-showcase-grid {
         grid-template-columns: 1fr;
       }
-      .side-sensors-col {
+      .sensor-rail {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
       }
-      .sensor-gallery-grid {
+      .sensors-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -1001,258 +980,242 @@
 </head>
 <body>
 
-  <!-- ================= FACTORY SHOWCASE LOGIN PORTAL ================= -->
+  <!-- ================= INDUSTRIAL SCADA HMI LOGIN PORTAL ================= -->
   <div id="loginOverlay">
-    <div class="portal-stage" id="portalStage">
-      <div class="portal-header">
-        <div class="portal-pill">MTE-514 Graduation Project • Industrial IoT &amp; Safety SCADA</div>
-        <h1>Smart Factory Hazard Control Center</h1>
-        <p>Real-Time Multi-Sensor Telemetry, Automated Machine Cutoff &amp; Cloud Supervision</p>
+    <div class="hmi-login-shell" id="loginShell">
+      <div class="hmi-top-title">
+        <div class="hmi-tag">MTE-514 Industrial Safety System • SCADA HMI v2.4</div>
+        <h1>Smart Factory Hazard &amp; Interlock Control</h1>
+        <p>Multi-Zone Infrared Fire Detection • Combustible Gas Extraction • Automated Machine Isolation</p>
       </div>
 
-      <!-- Factory Illustration in Center + Sensor Modules on Both Sides -->
-      <div class="factory-hero-grid">
-        <!-- Left Side Sensors -->
-        <div class="side-sensors-col">
-          <div class="mini-sensor-badge">
-            <div class="mini-sensor-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+      <div class="plant-showcase-grid">
+        <!-- Left Hardware Rail -->
+        <div class="sensor-rail">
+          <div class="rail-node">
+            <div class="rail-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
                 <path d="M12 2c.5 3.5-2 5.5-2 8.5a4 4 0 0 0 8 0c0-2-1.5-3.5-1.5-5.5 2 1.5 3.5 4 3.5 7a8 8 0 1 1-16 0c0-4.5 3.5-8 8-10z"/>
               </svg>
             </div>
             <div>
-              <h4>5-Ch IR Flame</h4>
-              <span class="mono">GPIO 5,6,7,15,16</span>
+              <h4>5-Ch IR Flame Array</h4>
+              <span class="mono">GPIO 5, 6, 7, 15, 16</span>
             </div>
           </div>
 
-          <div class="mini-sensor-badge">
-            <div class="mini-sensor-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
+          <div class="rail-node">
+            <div class="rail-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
                 <circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14"/>
               </svg>
             </div>
             <div>
-              <h4>MQ-2 Gas Sensor</h4>
-              <span class="mono">GPIO 1 • ADC1</span>
+              <h4>MQ-2 Combustible Gas</h4>
+              <span class="mono">GPIO 1 • Auto-Calibrated</span>
             </div>
           </div>
 
-          <div class="mini-sensor-badge">
-            <div class="mini-sensor-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+          <div class="rail-node">
+            <div class="rail-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
                 <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
               </svg>
             </div>
             <div>
               <h4>MQ-135 Air / CO2</h4>
-              <span class="mono">GPIO 2 • ADC1</span>
+              <span class="mono">GPIO 2 • Auto-Calibrated</span>
             </div>
           </div>
         </div>
 
-        <!-- Center Smart Factory Graphic -->
-        <div class="factory-center-visual">
-          <svg viewBox="0 0 560 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0f172a" />
-                <stop offset="100%" stop-color="#070c18" />
-              </linearGradient>
-              <linearGradient id="roofMetal" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#1e3a8a" />
-                <stop offset="100%" stop-color="#0284c7" />
-              </linearGradient>
-            </defs>
+        <!-- Center Factory Blueprint -->
+        <div class="factory-blueprint-card">
+          <svg viewBox="0 0 560 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="560" height="225" rx="12" fill="#070c17" />
+            <line x1="20" y1="192" x2="540" y2="192" stroke="#1e293b" stroke-width="2" />
 
-            <rect x="0" y="0" width="560" height="230" rx="14" fill="url(#skyGlow)" />
-            <!-- Subtle Grid -->
-            <path d="M0 195 H560" stroke="#1e293b" stroke-width="2" />
+            <!-- Data Link Beams -->
+            <line x1="8" y1="52" x2="105" y2="102" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
+            <line x1="8" y1="112" x2="105" y2="122" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
+            <line x1="8" y1="172" x2="105" y2="142" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
 
-            <!-- Data Link Beams from Left & Right Sensors -->
-            <line x1="10" y1="55" x2="110" y2="105" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="5 4" style="animation: dashFlow 1.2s linear infinite;" />
-            <line x1="10" y1="115" x2="110" y2="125" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 4" style="animation: dashFlow 1.2s linear infinite;" />
-            <line x1="10" y1="175" x2="110" y2="145" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="5 4" style="animation: dashFlow 1.2s linear infinite;" />
+            <line x1="552" y1="52" x2="455" y2="102" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
+            <line x1="552" y1="112" x2="455" y2="122" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
+            <line x1="552" y1="172" x2="455" y2="142" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 4" style="animation: telemetryFlow 1.2s linear infinite;" />
 
-            <line x1="550" y1="55" x2="450" y2="105" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 4" style="animation: dashFlow 1.2s linear infinite;" />
-            <line x1="550" y1="115" x2="450" y2="125" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 4" style="animation: dashFlow 1.2s linear infinite;" />
-            <line x1="550" y1="175" x2="450" y2="145" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 4" style="animation: dashFlow 1.2s linear infinite;" />
+            <!-- Factory Silhouette -->
+            <path d="M105 192 L105 90 L172 62 L172 90 L239 62 L239 90 L306 62 L306 90 L373 62 L373 90 L455 90 L455 192 Z"
+                  fill="#0e1628" stroke="#38bdf8" stroke-width="1.8" />
 
-            <!-- Factory Building Main Structure -->
-            <path d="M110 195 L110 92 L175 64 L175 92 L240 64 L240 92 L305 64 L305 92 L370 64 L370 92 L450 92 L450 195 Z"
-                  fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
-
-            <!-- Roof Exhaust Fan Unit -->
-            <rect x="385" y="64" width="44" height="28" rx="4" fill="#091122" stroke="#10b981" stroke-width="1.6" />
-            <g class="gear-spin">
-              <circle cx="407" cy="78" r="9" fill="none" stroke="#10b981" stroke-width="1.5" />
-              <line x1="407" y1="69" x2="407" y2="87" stroke="#10b981" stroke-width="1.6" />
-              <line x1="398" y1="78" x2="416" y2="78" stroke="#10b981" stroke-width="1.6" />
+            <!-- Exhaust Fan Unit -->
+            <rect x="388" y="62" width="44" height="28" rx="4" fill="#080d18" stroke="#10b981" stroke-width="1.5" />
+            <g class="machine-gear">
+              <circle cx="410" cy="76" r="8" fill="none" stroke="#10b981" stroke-width="1.4" />
+              <line x1="410" y1="68" x2="410" y2="84" stroke="#10b981" stroke-width="1.5" />
+              <line x1="402" y1="76" x2="418" y2="76" stroke="#10b981" stroke-width="1.5" />
             </g>
-            <text x="407" y="56" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">EXHAUST</text>
+            <text x="410" y="54" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">CH1 EXHAUST</text>
 
-            <!-- Factory Interior Machines & Control Room -->
-            <!-- Control Room Box -->
-            <rect x="128" y="116" width="84" height="66" rx="6" fill="#081021" stroke="#3b82f6" stroke-width="1.4" />
-            <text x="170" y="136" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">ESP32-S3</text>
-            <text x="170" y="150" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8">SCADA CORE</text>
-            <circle cx="155" cy="166" r="4" fill="#10b981" />
-            <circle cx="170" cy="166" r="4" fill="#06b6d4" />
-            <circle cx="185" cy="166" r="4" fill="#3b82f6" />
+            <!-- Control Room -->
+            <rect x="122" y="114" width="88" height="66" rx="6" fill="#070c17" stroke="#3b82f6" stroke-width="1.4" />
+            <text x="166" y="135" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">ESP32-S3</text>
+            <text x="166" y="149" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8">DUAL-CORE RTOS</text>
+            <circle cx="151" cy="165" r="3.5" fill="#10b981" />
+            <circle cx="166" cy="165" r="3.5" fill="#06b6d4" />
+            <circle cx="181" cy="165" r="3.5" fill="#3b82f6" />
 
-            <!-- Production Machine 1 -->
-            <rect x="232" y="116" width="88" height="66" rx="6" fill="#081021" stroke="#10b981" stroke-width="1.4" />
-            <circle class="gear-spin" cx="276" cy="143" r="12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
-            <text x="276" y="172" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MACHINE 1</text>
+            <!-- Machine 1 -->
+            <rect x="228" y="114" width="94" height="66" rx="6" fill="#070c17" stroke="#10b981" stroke-width="1.4" />
+            <circle class="machine-gear" cx="275" cy="141" r="12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="275" y="170" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">LINE 1 (CH3)</text>
 
-            <!-- Production Machine 2 -->
-            <rect x="338" y="116" width="92" height="66" rx="6" fill="#081021" stroke="#10b981" stroke-width="1.4" />
-            <circle class="gear-spin" cx="384" cy="143" r="12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
-            <text x="384" y="172" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MACHINE 2</text>
+            <!-- Machine 2 -->
+            <rect x="338" y="114" width="98" height="66" rx="6" fill="#070c17" stroke="#10b981" stroke-width="1.4" />
+            <circle class="machine-gear" cx="387" cy="141" r="12" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="387" y="170" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">LINE 2 (CH4)</text>
 
-            <!-- Status Bar -->
-            <text x="280" y="215" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">
-              INDUSTRIAL PLANT FLOOR • 5-ZONE IR PROTECTION • AUTOMATED INTERLOCK
+            <text x="280" y="212" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">
+              AUTOMATED HAZARD DETECTION &amp; SAFETY INTERLOCK WORKSTATION
             </text>
           </svg>
         </div>
 
-        <!-- Right Side Sensors & Actuators -->
-        <div class="side-sensors-col">
-          <div class="mini-sensor-badge">
-            <div class="mini-sensor-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+        <!-- Right Hardware Rail -->
+        <div class="sensor-rail">
+          <div class="rail-node">
+            <div class="rail-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
                 <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
               </svg>
             </div>
             <div>
-              <h4>DHT22 Temp/Hum</h4>
-              <span class="mono">GPIO 4 • Digital</span>
+              <h4>DHT22 Climate</h4>
+              <span class="mono">GPIO 4 • Temp &amp; RH</span>
             </div>
           </div>
 
-          <div class="mini-sensor-badge">
-            <div class="mini-sensor-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+          <div class="rail-node">
+            <div class="rail-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
                 <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
               </svg>
             </div>
             <div>
-              <h4>Acoustic Sensor</h4>
-              <span class="mono">GPIO 8 • dB Monitor</span>
+              <h4>Acoustic Monitor</h4>
+              <span class="mono">GPIO 8 • Peak dB</span>
             </div>
           </div>
 
-          <div class="mini-sensor-badge">
-            <div class="mini-sensor-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+          <div class="rail-node">
+            <div class="rail-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
                 <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>
               </svg>
             </div>
             <div>
-              <h4>4-Ch Safety Relay</h4>
-              <span class="mono">GPIO 10, 12, 13</span>
+              <h4>4-Ch Relay &amp; Sirens</h4>
+              <span class="mono">GPIO 10,12,13 • 17,18</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Passcode Access Dock -->
-      <div class="login-dock">
+      <!-- Operator Authentication Box -->
+      <div class="auth-console">
+        <div class="auth-console-header">
+          <span>Operator Access Authentication</span>
+          <span class="mono" style="color: #6ee7b7;">RTDB: /factory_514</span>
+        </div>
         <form onsubmit="handleLogin(event)">
-          <div style="font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px;">
-            Operator Security Passcode
-          </div>
-          <div class="login-dock-row">
-            <div class="pass-input-box">
-              <input type="password" id="accessPassword" placeholder="Enter Passcode (514)" autocomplete="current-password" required />
-              <button type="button" class="eye-btn" onclick="togglePasswordVisibility()" title="Show/Hide">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <div class="auth-row">
+            <div class="pass-field">
+              <input type="password" id="accessPassword" placeholder="Enter Operator Passcode (514)" autocomplete="current-password" required />
+              <button type="button" class="eye-toggle" onclick="togglePasswordVisibility()" title="Show/Hide">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
                 </svg>
               </button>
             </div>
-            <button type="submit" class="unlock-btn">Enter Control Room</button>
+            <button type="submit" class="auth-submit">Launch HMI</button>
           </div>
-          <div class="login-error" id="loginError">Incorrect passcode. Try <strong>514</strong> to unlock the portal.</div>
+          <div class="auth-error" id="loginError">Access denied. Enter passcode <strong>514</strong> to unlock the SCADA station.</div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ================= MAIN SCADA DASHBOARD ================= -->
-  <div class="dashboard-shell">
-    <!-- Top Header -->
+  <!-- ================= MAIN SCADA HMI DASHBOARD ================= -->
+  <div class="scada-container">
+    <!-- Top Command Bar -->
     <header class="topbar">
-      <div class="brand-cluster">
-        <div class="brand-badge">514</div>
+      <div class="brand-left">
+        <div class="station-id mono">MTE-514</div>
         <div>
-          <h1>Industrial Safety &amp; Environmental SCADA</h1>
-          <p>ESP32-S3 Real-Time Hardware Telemetry &amp; Automated Machine Interlock</p>
+          <h1>Industrial Safety &amp; Environmental SCADA HMI</h1>
+          <p>Real-Time ESP32-S3 Hardware Telemetry • Synchronized Auto-Calibration &amp; Interlock Control</p>
         </div>
       </div>
 
-      <div class="header-actions">
-        <div class="pill-chip">
-          <span class="status-dot offline" id="espDot"></span>
+      <div class="topbar-controls">
+        <div class="telemetry-pill">
+          <span class="led-dot offline" id="espDot"></span>
           <span id="espStatusText">CONNECTING...</span>
         </div>
-        <div class="pill-chip mono" id="clockDisplay">--:--:--</div>
-        <button class="action-btn" id="demoModeBtn" onclick="toggleDemoMode()">Mode: LIVE CLOUD</button>
-        <button class="action-btn" id="soundToggleBtn" onclick="toggleWebAudio()">Web Siren: OFF</button>
-        <button class="action-btn" onclick="exportCSV()">Export CSV</button>
-        <button class="action-btn" onclick="lockPortal()">Lock</button>
+        <div class="telemetry-pill mono" id="clockDisplay">--:--:--</div>
+        <button class="hmi-btn" id="demoModeBtn" onclick="toggleDemoMode()">Mode: LIVE CLOUD</button>
+        <button class="hmi-btn" id="soundToggleBtn" onclick="toggleWebAudio()">Web Siren: OFF</button>
+        <button class="hmi-btn" onclick="exportCSV()">Export CSV</button>
+        <button class="hmi-btn" onclick="lockPortal()">Lock HMI</button>
       </div>
     </header>
 
-    <!-- Interactive Demo Simulator Strip -->
-    <div class="demo-bar" id="demoBar">
-      <div style="font-size: 13px; font-weight: 700; color: #fcd34d;">
-        INTERACTIVE TEST SIMULATOR ACTIVE — Click any hazard scenario to preview dashboard &amp; factory response:
+    <!-- Interactive Simulator Bar -->
+    <div class="demo-strip" id="demoStrip">
+      <div style="font-size: 12px; font-weight: 700; color: #fcd34d;">
+        SIMULATION SANDBOX ACTIVE — Trigger any factory hazard scenario to test HMI response:
       </div>
-      <div class="demo-btns">
-        <button class="demo-trigger" onclick="simulateScenario('safe')">All Clear (Safe)</button>
-        <button class="demo-trigger" onclick="simulateScenario('fire1')">Fire Zone #1</button>
-        <button class="demo-trigger" onclick="simulateScenario('fire3')">Fire Zone #3</button>
-        <button class="demo-trigger" onclick="simulateScenario('gas')">MQ-2 Gas Leak</button>
-        <button class="demo-trigger" onclick="simulateScenario('co2')">MQ-135 CO2 Spike</button>
-        <button class="demo-trigger" onclick="simulateScenario('noise')">High Noise (92dB)</button>
+      <div class="demo-actions">
+        <button class="sim-btn" onclick="simulateScenario('safe')">Normal State</button>
+        <button class="sim-btn" onclick="simulateScenario('fire1')">Fire Zone #1</button>
+        <button class="sim-btn" onclick="simulateScenario('fire4')">Fire Zone #4</button>
+        <button class="sim-btn" onclick="simulateScenario('gas')">MQ-2 Gas Leak</button>
+        <button class="sim-btn" onclick="simulateScenario('co2')">MQ-135 CO2 Spike</button>
+        <button class="sim-btn" onclick="simulateScenario('noise')">Noise Peak (92dB)</button>
       </div>
     </div>
 
-    <!-- Emergency / Normal Status Banner -->
-    <div class="alert-banner" id="alertBanner">
-      <div class="banner-left">
-        <div class="banner-badge" id="bannerIcon">&#10003;</div>
+    <!-- Master Status / Hazard Banner -->
+    <div class="alarm-banner" id="alarmBanner">
+      <div class="alarm-left">
+        <div class="alarm-icon" id="alarmIcon">&#10003;</div>
         <div>
-          <div class="banner-title" id="bannerTitle">SYSTEM NORMAL — ALL FACTORY ZONES SECURE</div>
-          <div class="banner-sub" id="bannerSub">5-Channel IR Flame Array clear. Production Machines 1 &amp; 2 powered ON.</div>
+          <div class="alarm-title" id="alarmTitle">SYSTEM NOMINAL — ALL PRODUCTION LINES RUNNING</div>
+          <div class="alarm-desc" id="alarmDesc">5-Zone IR Flame Array clear. Combustible gas &amp; air emissions within calibrated baseline.</div>
         </div>
       </div>
       <div class="mono" style="font-size: 12px; font-weight: 700;" id="hbDisplay">HB: #0</div>
     </div>
 
-    <!-- ================= SENSOR HARDWARE GALLERY (PICTURE + LIVE VALUE BELOW) ================= -->
-    <div class="section-heading">
-      <h2>Live Hardware Sensor Array</h2>
-      <span>Visual Module Telemetry • Real-Time Readings</span>
+    <!-- ================= 5 HARDWARE SENSOR MODULES (PICTURE + LIVE READING BELOW) ================= -->
+    <div class="sec-bar">
+      <h2>Field Sensor Modules — Live Hardware Telemetry</h2>
+      <span class="mono" id="calibSyncLabel">AUTO-CALIBRATED THRESHOLDS SYNCED</span>
     </div>
 
-    <section class="sensor-gallery-grid">
-      <!-- 1. 5-Channel IR Flame Sensor -->
-      <div class="hw-sensor-card" id="cardFlame">
-        <div class="hw-card-top">
-          <span class="hw-pin-tag mono">GPIO 5,6,7,15,16</span>
-          <span class="hw-status-pill" id="pillFlame">CLEAR</span>
+    <section class="sensors-grid">
+      <!-- 1. 5-Channel Flame Sensor -->
+      <div class="sensor-unit" id="cardFlame">
+        <div class="unit-head">
+          <span class="gpio-chip mono">GPIO 5,6,7,15,16</span>
+          <span class="state-chip" id="pillFlame">CLEAR</span>
         </div>
-        <div class="hw-visual-box">
-          <!-- Detailed 5-Channel Flame Sensor PCB SVG -->
-          <svg viewBox="0 0 180 95" width="165" height="88" xmlns="http://www.w3.org/2000/svg">
+        <div class="pcb-frame">
+          <svg viewBox="0 0 180 95" width="160" height="84" xmlns="http://www.w3.org/2000/svg">
             <rect x="28" y="24" width="124" height="58" rx="8" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5"/>
             <rect x="44" y="42" width="32" height="24" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
             <rect x="92" y="40" width="22" height="22" rx="3" fill="#38bdf8"/>
             <circle cx="103" cy="51" r="6" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
-            <!-- 5 IR Receiver Domes along top arc -->
             <g id="svgFlameLed1">
               <rect x="34" y="8" width="12" height="16" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
               <circle cx="40" cy="31" r="3" fill="#10b981"/>
@@ -1276,23 +1239,21 @@
             <text x="90" y="76" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">5-CH IR FLAME</text>
           </svg>
         </div>
-        <div class="hw-sensor-title">5-Ch Flame Sensor</div>
-        <div class="hw-live-value" id="valFlame">SAFE</div>
-        <div class="hw-meter"><div class="hw-meter-fill" id="barFlame" style="width: 10%;"></div></div>
-        <div class="hw-sub-note" id="subFlame">All 5 IR Channels Standby</div>
+        <div class="unit-name">5-Ch IR Flame Array</div>
+        <div class="unit-reading mono" id="valFlame">SAFE</div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barFlame" style="width: 10%;"></div></div>
+        <div class="unit-meta" id="subFlame">All 5 Optical Channels Standby</div>
       </div>
 
       <!-- 2. MQ-2 Gas Sensor -->
-      <div class="hw-sensor-card" id="cardGas">
-        <div class="hw-card-top">
-          <span class="hw-pin-tag mono">GPIO 1 (AO)</span>
-          <span class="hw-status-pill" id="pillGas">SAFE</span>
+      <div class="sensor-unit" id="cardGas">
+        <div class="unit-head">
+          <span class="gpio-chip mono">GPIO 1 (AO)</span>
+          <span class="state-chip" id="pillGas">SAFE</span>
         </div>
-        <div class="hw-visual-box">
-          <!-- Detailed MQ-2 Gas Module SVG -->
-          <svg viewBox="0 0 180 95" width="165" height="88" xmlns="http://www.w3.org/2000/svg">
+        <div class="pcb-frame">
+          <svg viewBox="0 0 180 95" width="160" height="84" xmlns="http://www.w3.org/2000/svg">
             <rect x="38" y="34" width="104" height="50" rx="7" fill="#1e40af" stroke="#60a5fa" stroke-width="1.5"/>
-            <!-- Metallic Mesh Cylinder -->
             <ellipse cx="90" cy="18" rx="22" ry="7" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2"/>
             <rect x="68" y="18" width="44" height="28" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>
             <line x1="75" y1="18" x2="75" y2="46" stroke="#334155" stroke-width="1.5"/>
@@ -1301,7 +1262,6 @@
             <line x1="97" y1="18" x2="97" y2="46" stroke="#334155" stroke-width="1.5"/>
             <line x1="105" y1="18" x2="105" y2="46" stroke="#334155" stroke-width="1.5"/>
             <ellipse cx="90" cy="46" rx="22" ry="6" fill="#475569"/>
-            <!-- Pins -->
             <rect x="66" y="84" width="4" height="8" fill="#fbbf24"/>
             <rect x="81" y="84" width="4" height="8" fill="#fbbf24"/>
             <rect x="96" y="84" width="4" height="8" fill="#fbbf24"/>
@@ -1309,21 +1269,20 @@
             <text x="90" y="72" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MQ-2 LPG/SMOKE</text>
           </svg>
         </div>
-        <div class="hw-sensor-title">MQ-2 Gas Sensor</div>
-        <div class="hw-live-value"><span id="valGas">155</span><small>ADC</small></div>
-        <div class="hw-meter"><div class="hw-meter-fill" id="barGas"></div></div>
-        <div class="hw-sub-note" id="subGas">Trigger Threshold &ge; 185</div>
+        <div class="unit-name">MQ-2 Gas Sensor</div>
+        <div class="unit-reading mono"><span id="valGas">155</span><small>ADC</small></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barGas"></div></div>
+        <div class="unit-meta" id="subGas">Calibrated Trip &ge; 185</div>
       </div>
 
-      <!-- 3. MQ-135 Air Quality / CO2 Sensor -->
-      <div class="hw-sensor-card" id="cardCo2">
-        <div class="hw-card-top">
-          <span class="hw-pin-tag mono">GPIO 2 (AO)</span>
-          <span class="hw-status-pill" id="pillCo2">CLEAN</span>
+      <!-- 3. MQ-135 Air Quality / CO2 -->
+      <div class="sensor-unit" id="cardCo2">
+        <div class="unit-head">
+          <span class="gpio-chip mono">GPIO 2 (AO)</span>
+          <span class="state-chip" id="pillCo2">CLEAN</span>
         </div>
-        <div class="hw-visual-box">
-          <!-- Detailed MQ-135 Air Quality Module SVG -->
-          <svg viewBox="0 0 180 95" width="165" height="88" xmlns="http://www.w3.org/2000/svg">
+        <div class="pcb-frame">
+          <svg viewBox="0 0 180 95" width="160" height="84" xmlns="http://www.w3.org/2000/svg">
             <rect x="38" y="34" width="104" height="50" rx="7" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
             <ellipse cx="90" cy="18" rx="22" ry="7" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.2"/>
             <rect x="68" y="18" width="44" height="28" fill="#475569" stroke="#94a3b8" stroke-width="1.2"/>
@@ -1336,223 +1295,191 @@
             <text x="90" y="72" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MQ-135 AIR/CO2</text>
           </svg>
         </div>
-        <div class="hw-sensor-title">MQ-135 Air Quality</div>
-        <div class="hw-live-value"><span id="valCo2">170</span><small>ADC</small></div>
-        <div class="hw-meter"><div class="hw-meter-fill" id="barCo2"></div></div>
-        <div class="hw-sub-note" id="subCo2">Trigger Threshold &ge; 250</div>
+        <div class="unit-name">MQ-135 Air Quality</div>
+        <div class="unit-reading mono"><span id="valCo2">170</span><small>ADC</small></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barCo2"></div></div>
+        <div class="unit-meta" id="subCo2">Calibrated Trip &ge; 250</div>
       </div>
 
-      <!-- 4. DHT22 Temperature & Humidity Sensor -->
-      <div class="hw-sensor-card" id="cardTemp">
-        <div class="hw-card-top">
-          <span class="hw-pin-tag mono">GPIO 4</span>
-          <span class="hw-status-pill" id="pillTemp">NORMAL</span>
+      <!-- 4. DHT22 Temperature & Humidity -->
+      <div class="sensor-unit" id="cardTemp">
+        <div class="unit-head">
+          <span class="gpio-chip mono">GPIO 4</span>
+          <span class="state-chip" id="pillTemp">NORMAL</span>
         </div>
-        <div class="hw-visual-box">
-          <!-- Detailed White DHT22 Module SVG -->
-          <svg viewBox="0 0 180 95" width="165" height="88" xmlns="http://www.w3.org/2000/svg">
+        <div class="pcb-frame">
+          <svg viewBox="0 0 180 95" width="160" height="84" xmlns="http://www.w3.org/2000/svg">
             <rect x="62" y="10" width="56" height="66" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
             <circle cx="90" cy="18" r="3" fill="#64748b"/>
-            <!-- Sensor Grid Vents -->
             <rect x="70" y="26" width="40" height="42" rx="3" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
             <path d="M70 34 H110 M70 42 H110 M70 50 H110 M70 58 H110 M83 26 V68 M97 26 V68" stroke="#94a3b8" stroke-width="1.3"/>
-            <!-- 4 Metal Legs -->
             <rect x="72" y="76" width="3" height="13" fill="#cbd5e1"/>
             <rect x="83" y="76" width="3" height="13" fill="#cbd5e1"/>
             <rect x="94" y="76" width="3" height="13" fill="#cbd5e1"/>
             <rect x="105" y="76" width="3" height="13" fill="#cbd5e1"/>
           </svg>
         </div>
-        <div class="hw-sensor-title">DHT22 Climate</div>
-        <div class="hw-live-value"><span id="valTemp">25.0</span><small>&deg;C</small> <span style="font-size: 16px; color: #38bdf8;" id="valHumInline">/ 50%</span></div>
-        <div class="hw-meter"><div class="hw-meter-fill" id="barTemp"></div></div>
-        <div class="hw-sub-note" id="subTemp">Humidity &amp; Temp Limit: 40&deg;C</div>
+        <div class="unit-name">DHT22 Climate</div>
+        <div class="unit-reading mono"><span id="valTemp">25.0</span><small>&deg;C</small> <span style="font-size: 15px; color: #38bdf8;" id="valHumInline">/ 50%</span></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barTemp"></div></div>
+        <div class="unit-meta">Thermal Limit: 40.0&deg;C</div>
       </div>
 
-      <!-- 5. Acoustic Sound Sensor -->
-      <div class="hw-sensor-card" id="cardNoise">
-        <div class="hw-card-top">
-          <span class="hw-pin-tag mono">GPIO 8 (DO)</span>
-          <span class="hw-status-pill" id="pillNoise">QUIET</span>
+      <!-- 5. Acoustic Noise Sensor -->
+      <div class="sensor-unit" id="cardNoise">
+        <div class="unit-head">
+          <span class="gpio-chip mono">GPIO 8 (DO)</span>
+          <span class="state-chip" id="pillNoise">QUIET</span>
         </div>
-        <div class="hw-visual-box">
-          <!-- Detailed Sound Sensor Module SVG -->
-          <svg viewBox="0 0 180 95" width="165" height="88" xmlns="http://www.w3.org/2000/svg">
+        <div class="pcb-frame">
+          <svg viewBox="0 0 180 95" width="160" height="84" xmlns="http://www.w3.org/2000/svg">
             <rect x="44" y="24" width="98" height="46" rx="7" fill="#1d4ed8" stroke="#60a5fa" stroke-width="1.5"/>
-            <!-- Electret Mic Capsule on Left -->
             <rect x="24" y="33" width="22" height="28" rx="4" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.4"/>
             <circle cx="30" cy="47" r="5" fill="#1e293b"/>
-            <!-- Blue Potentiometer -->
             <rect x="78" y="35" width="22" height="22" rx="3" fill="#38bdf8"/>
             <circle cx="89" cy="46" r="6" fill="#e2e8f0"/>
-            <!-- 3 Pins on Right -->
             <rect x="142" y="36" width="10" height="3" fill="#fbbf24"/>
             <rect x="142" y="46" width="10" height="3" fill="#fbbf24"/>
             <rect x="142" y="56" width="10" height="3" fill="#fbbf24"/>
             <text x="93" y="64" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">SOUND SENSOR</text>
           </svg>
         </div>
-        <div class="hw-sensor-title">Acoustic Noise</div>
-        <div class="hw-live-value"><span id="valNoise">45</span><small>dB</small></div>
-        <div class="hw-meter"><div class="hw-meter-fill" id="barNoise"></div></div>
-        <div class="hw-sub-note">Industrial Noise Peak Detector</div>
+        <div class="unit-name">Acoustic Noise</div>
+        <div class="unit-reading mono"><span id="valNoise">45</span><small>dB</small></div>
+        <div class="gauge-bar"><div class="gauge-fill" id="barNoise"></div></div>
+        <div class="unit-meta">Impulse Alarm Threshold: 85dB</div>
       </div>
     </section>
 
-    <!-- ================= INTERACTIVE FACTORY DIGITAL TWIN + RELAY INTERLOCKS ================= -->
-    <section class="main-grid">
-      <!-- Left: Interactive Factory Floor View & 5 Flame Zones -->
-      <div class="panel">
-        <div class="panel-header">
-          <h3>Interactive Factory Floor Digital Twin</h3>
-          <span class="mono" id="twinStatusLabel">PLANT FLOOR: NORMAL OPERATION</span>
+    <!-- ================= PLANT FLOOR BLUEPRINT + RELAY MATRIX ================= -->
+    <section class="workspace-split">
+      <!-- Left: Architectural Factory Floor Blueprint -->
+      <div class="card-panel">
+        <div class="card-panel-head">
+          <h3>Plant Floor Digital Twin &amp; 5-Zone IR Coverage</h3>
+          <span class="mono" id="twinHeaderState">MODE: NORMAL PRODUCTION</span>
         </div>
 
-        <div class="twin-canvas-box">
+        <div class="blueprint-wrap">
           <svg viewBox="0 0 680 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-            <rect x="0" y="0" width="680" height="265" rx="12" fill="#060b16"/>
-            <!-- Floor Grid -->
-            <rect x="20" y="20" width="640" height="225" rx="10" fill="#0a1222" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="0" y="0" width="680" height="265" rx="10" fill="#060b14"/>
+            <rect x="16" y="16" width="648" height="233" rx="8" fill="#0a111f" stroke="#1e293b" stroke-width="1.5"/>
 
-            <!-- Exhaust Fan & Emergency Beacon (CH1 - GPIO 10) -->
-            <g transform="translate(40, 35)">
-              <rect x="0" y="0" width="185" height="92" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5" id="twinFanBox"/>
-              <text x="14" y="22" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CH1 • EXHAUST + LAMP 1</text>
-              <!-- Animated Fan Blades -->
-              <circle cx="48" cy="58" r="22" fill="#060a13" stroke="#38bdf8" stroke-width="1.6"/>
-              <g class="fan-blades-spin" id="twinFanBlades">
+            <!-- CH1: Exhaust Fan & Lamp 1 -->
+            <g transform="translate(34, 30)">
+              <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.5" id="twinFanBox"/>
+              <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH1 • EXHAUST + LAMP 1</text>
+              <circle cx="48" cy="58" r="22" fill="#060a13" stroke="#38bdf8" stroke-width="1.5"/>
+              <g class="turbine-rotor" id="twinFanRotor">
                 <path d="M48 39 L53 58 L43 58 Z" fill="#38bdf8"/>
                 <path d="M48 77 L53 58 L43 58 Z" fill="#38bdf8"/>
                 <path d="M29 58 L48 53 L48 63 Z" fill="#38bdf8"/>
                 <path d="M67 58 L48 53 L48 63 Z" fill="#38bdf8"/>
               </g>
               <circle cx="48" cy="58" r="4" fill="#fff"/>
-              <!-- Lamp 1 Beacon -->
-              <circle cx="115" cy="56" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5" id="twinLamp1"/>
-              <text x="115" y="82" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinFanText">STANDBY</text>
+              <circle cx="122" cy="55" r="13" fill="#1e293b" stroke="#64748b" stroke-width="1.5" id="twinLamp1"/>
+              <text x="122" y="82" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinFanText">STANDBY</text>
             </g>
 
-            <!-- Production Machine 1 (CH3 - Lamp 3 - GPIO 12) -->
-            <g transform="translate(248, 35)">
-              <rect x="0" y="0" width="185" height="92" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM1Box"/>
-              <text x="14" y="22" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CH3 • MACHINE 1 (LAMP 3)</text>
-              <circle class="gear-spin" id="twinM1Gear" cx="50" cy="58" r="18" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4"/>
-              <circle cx="115" cy="56" r="14" fill="#10b981" id="twinLamp3"/>
-              <text x="115" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM1Text">RUNNING</text>
+            <!-- CH3: Production Line 1 (Lamp 3) -->
+            <g transform="translate(244, 30)">
+              <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM1Box"/>
+              <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH3 • MACHINE 1 (LAMP 3)</text>
+              <circle class="machine-gear" id="twinM1Gear" cx="50" cy="58" r="18" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4"/>
+              <circle cx="122" cy="55" r="13" fill="#10b981" id="twinLamp3"/>
+              <text x="122" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM1Text">RUNNING</text>
             </g>
 
-            <!-- Production Machine 2 (CH4 - Lamp 4 - GPIO 13) -->
-            <g transform="translate(455, 35)">
-              <rect x="0" y="0" width="185" height="92" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM2Box"/>
-              <text x="14" y="22" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CH4 • MACHINE 2 (LAMP 4)</text>
-              <circle class="gear-spin" id="twinM2Gear" cx="50" cy="58" r="18" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4"/>
-              <circle cx="115" cy="56" r="14" fill="#10b981" id="twinLamp4"/>
-              <text x="115" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM2Text">RUNNING</text>
+            <!-- CH4: Production Line 2 (Lamp 4) -->
+            <g transform="translate(454, 30)">
+              <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM2Box"/>
+              <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH4 • MACHINE 2 (LAMP 4)</text>
+              <circle class="machine-gear" id="twinM2Gear" cx="50" cy="58" r="18" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4"/>
+              <circle cx="122" cy="55" r="13" fill="#10b981" id="twinLamp4"/>
+              <text x="122" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM2Text">RUNNING</text>
             </g>
 
-            <!-- Bottom Floor: 5 IR Detection Zones Visualization -->
-            <rect x="40" y="145" width="600" height="84" rx="10" fill="#070d1a" stroke="#1e293b" stroke-width="1.4"/>
-            <text x="54" y="165" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">
-              5-ZONE INFRARED FLAME MONITORING COVERAGE (PLANT FLOOR)
+            <!-- Bottom: 5 IR Detection Zones -->
+            <rect x="34" y="142" width="612" height="92" rx="9" fill="#070d19" stroke="#1e293b" stroke-width="1.4"/>
+            <text x="48" y="162" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">
+              PLANT FLOOR OPTICAL PROTECTION SECTORS (5-CH FLAME ARRAY)
             </text>
 
-            <!-- 5 Interactive Zone Sectors -->
-            <g id="floorSector1" transform="translate(54, 175)">
-              <rect x="0" y="0" width="106" height="42" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
-              <text x="53" y="25" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #1</text>
+            <g id="floorSector1" transform="translate(48, 174)">
+              <rect x="0" y="0" width="108" height="46" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+              <text x="54" y="27" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #1</text>
             </g>
-            <g id="floorSector2" transform="translate(170, 175)">
-              <rect x="0" y="0" width="106" height="42" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
-              <text x="53" y="25" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #2</text>
+            <g id="floorSector2" transform="translate(167, 174)">
+              <rect x="0" y="0" width="108" height="46" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+              <text x="54" y="27" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #2</text>
             </g>
-            <g id="floorSector3" transform="translate(286, 175)">
-              <rect x="0" y="0" width="106" height="42" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
-              <text x="53" y="25" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #3</text>
+            <g id="floorSector3" transform="translate(286, 174)">
+              <rect x="0" y="0" width="108" height="46" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+              <text x="54" y="27" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #3</text>
             </g>
-            <g id="floorSector4" transform="translate(402, 175)">
-              <rect x="0" y="0" width="106" height="42" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
-              <text x="53" y="25" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #4</text>
+            <g id="floorSector4" transform="translate(405, 174)">
+              <rect x="0" y="0" width="108" height="46" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+              <text x="54" y="27" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #4</text>
             </g>
-            <g id="floorSector5" transform="translate(518, 175)">
-              <rect x="0" y="0" width="106" height="42" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
-              <text x="53" y="25" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #5</text>
+            <g id="floorSector5" transform="translate(524, 174)">
+              <rect x="0" y="0" width="108" height="46" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+              <text x="54" y="27" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">ZONE #5</text>
             </g>
           </svg>
         </div>
 
-        <!-- 5-Zone Status Strip -->
-        <div class="zone-strip">
-          <div class="zone-chip" id="zChip1">
-            <div class="z-dot"></div>
-            <div class="z-title">Zone #1 (D1)</div>
-            <div class="z-stat" id="zStat1">SAFE</div>
-          </div>
-          <div class="zone-chip" id="zChip2">
-            <div class="z-dot"></div>
-            <div class="z-title">Zone #2 (D2)</div>
-            <div class="z-stat" id="zStat2">SAFE</div>
-          </div>
-          <div class="zone-chip" id="zChip3">
-            <div class="z-dot"></div>
-            <div class="z-title">Zone #3 (D3)</div>
-            <div class="z-stat" id="zStat3">SAFE</div>
-          </div>
-          <div class="zone-chip" id="zChip4">
-            <div class="z-dot"></div>
-            <div class="z-title">Zone #4 (D4)</div>
-            <div class="z-stat" id="zStat4">SAFE</div>
-          </div>
-          <div class="zone-chip" id="zChip5">
-            <div class="z-dot"></div>
-            <div class="z-title">Zone #5 (D5)</div>
-            <div class="z-stat" id="zStat5">SAFE</div>
-          </div>
+        <div class="zones-row">
+          <div class="zone-tile" id="zChip1"><div class="dot"></div><div class="lbl">Zone #1 (D1)</div><div class="st" id="zStat1">SAFE</div></div>
+          <div class="zone-tile" id="zChip2"><div class="dot"></div><div class="lbl">Zone #2 (D2)</div><div class="st" id="zStat2">SAFE</div></div>
+          <div class="zone-tile" id="zChip3"><div class="dot"></div><div class="lbl">Zone #3 (D3)</div><div class="st" id="zStat3">SAFE</div></div>
+          <div class="zone-tile" id="zChip4"><div class="dot"></div><div class="lbl">Zone #4 (D4)</div><div class="st" id="zStat4">SAFE</div></div>
+          <div class="zone-tile" id="zChip5"><div class="dot"></div><div class="lbl">Zone #5 (D5)</div><div class="st" id="zStat5">SAFE</div></div>
         </div>
       </div>
 
-      <!-- Right: Relay Interlocks & Remote Operator Controls -->
-      <div class="panel">
-        <div class="panel-header">
-          <h3>Relay Interlocks &amp; Remote Control</h3>
-          <span class="mono">CH1 • CH3 • CH4</span>
+      <!-- Right: Safety Relay Matrix & Remote Operator Overrides -->
+      <div class="card-panel">
+        <div class="card-panel-head">
+          <h3>Safety Relay Matrix &amp; Overrides</h3>
+          <button class="hmi-btn" onclick="triggerRecalibrate()" style="padding: 4px 10px; font-size: 11px;">Recalibrate Sensors</button>
         </div>
 
-        <div class="relay-cards">
-          <div class="relay-row">
+        <div class="interlock-stack">
+          <div class="interlock-card">
             <div>
-              <h4>CH1 • Exhaust Fan &amp; Emergency Lamp 1</h4>
-              <p class="mono">GPIO 10 • Auto-ON on Fire / Gas / CO2</p>
+              <h4>CH1 • Exhaust Fan &amp; Lamp 1</h4>
+              <p class="mono">GPIO 10 • Smoke &amp; Gas Extraction</p>
             </div>
-            <span class="badge-state off-standby" id="badgeCh1">STANDBY</span>
+            <span class="pill-state idle" id="badgeCh1">STANDBY</span>
           </div>
 
-          <div class="relay-row">
+          <div class="interlock-card">
             <div>
               <h4>CH3 • Production Machine 1 (Lamp 3)</h4>
-              <p class="mono">GPIO 12 • Auto Power Cutoff on Hazard</p>
+              <p class="mono">GPIO 12 • Auto Hazard Power Cutoff</p>
             </div>
-            <span class="badge-state on-safe" id="badgeCh3">RUNNING</span>
+            <span class="pill-state run" id="badgeCh3">RUNNING</span>
           </div>
 
-          <div class="relay-row">
+          <div class="interlock-card">
             <div>
               <h4>CH4 • Production Machine 2 (Lamp 4)</h4>
-              <p class="mono">GPIO 13 • Auto Cutoff + Remote Stop</p>
+              <p class="mono">GPIO 13 • Auto Cutoff &amp; Remote Stop</p>
             </div>
-            <span class="badge-state on-safe" id="badgeCh4">RUNNING</span>
+            <span class="pill-state run" id="badgeCh4">RUNNING</span>
           </div>
         </div>
 
-        <div class="panel-header" style="margin-top: 6px;">
-          <h3>Control Room Overrides</h3>
-          <button class="action-btn" onclick="resetAllOverrides()" style="padding: 4px 10px; font-size: 11px;">Reset All</button>
+        <div class="card-panel-head" style="margin-top: 4px;">
+          <h3>Operator Remote Overrides</h3>
+          <button class="hmi-btn" onclick="resetAllOverrides()" style="padding: 4px 10px; font-size: 11px;">Reset All</button>
         </div>
 
-        <div class="toggle-list">
-          <div class="toggle-item">
+        <div class="override-stack">
+          <div class="override-item">
             <div>
-              <h4>Force Exhaust Fan &amp; Lamp 1</h4>
-              <p>Manually turn ON ventilation (CH1)</p>
+              <h4>Force Exhaust Fan &amp; Lamp 1 (CH1)</h4>
+              <p>Manually run ventilation fan</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="ctrlFan" onchange="sendControl('fan', this.checked)" />
@@ -1560,10 +1487,10 @@
             </label>
           </div>
 
-          <div class="toggle-item">
+          <div class="override-item">
             <div>
-              <h4>Manual Evacuation Buzzers</h4>
-              <p>Activate Control Room &amp; Hall sirens</p>
+              <h4>Manual Evacuation Siren</h4>
+              <p>Sound Control Room &amp; Hall buzzers</p>
             </div>
             <label class="switch">
               <input type="checkbox" id="ctrlAlarm" onchange="sendControl('alarm', this.checked)" />
@@ -1571,13 +1498,24 @@
             </label>
           </div>
 
-          <div class="toggle-item">
+          <div class="override-item">
             <div>
-              <h4>Stop Production Machine 2</h4>
-              <p>Remotely isolate power to Lamp 4 (CH4)</p>
+              <h4>Remote Stop Machine 1 (CH3)</h4>
+              <p>Isolate power to Lamp 3</p>
             </div>
             <label class="switch">
-              <input type="checkbox" id="ctrlCooling" onchange="sendControl('cooling', this.checked)" />
+              <input type="checkbox" id="ctrlStopM1" onchange="sendControl('stop_m1', this.checked)" />
+              <span class="slider danger"></span>
+            </label>
+          </div>
+
+          <div class="override-item">
+            <div>
+              <h4>Remote Stop Machine 2 (CH4)</h4>
+              <p>Isolate power to Lamp 4</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="ctrlStopM2" onchange="sendControl('cooling', this.checked)" />
               <span class="slider danger"></span>
             </label>
           </div>
@@ -1585,40 +1523,24 @@
       </div>
     </section>
 
-    <!-- ================= BOTTOM CHART + THRESHOLDS & EVENT LOG ================= -->
-    <section class="bottom-grid">
-      <div class="panel">
-        <div class="panel-header">
-          <h3>Real-Time Sensor Trend Chart</h3>
-          <span>MQ-2 • MQ-135 • Temperature</span>
+    <!-- ================= BOTTOM DUAL-AXIS CHART & AUDIT LOG ================= -->
+    <section class="bottom-split">
+      <div class="card-panel">
+        <div class="card-panel-head">
+          <h3>Multi-Axis Environmental Telemetry Trend</h3>
+          <span>Gas &amp; CO2 (Left ADC) • Temp (Right &deg;C)</span>
         </div>
-        <div class="chart-box">
+        <div class="chart-container">
           <canvas id="telemetryChart"></canvas>
         </div>
       </div>
 
-      <div class="panel">
-        <div class="panel-header">
-          <h3>Alert Thresholds &amp; Incident Log</h3>
-          <button class="action-btn" onclick="clearLogs()" style="padding: 4px 10px; font-size: 11px;">Clear Log</button>
+      <div class="card-panel">
+        <div class="card-panel-head">
+          <h3>System Event &amp; Incident Audit Log</h3>
+          <button class="hmi-btn" onclick="clearLogs()" style="padding: 4px 10px; font-size: 11px;">Clear</button>
         </div>
-
-        <div class="threshold-row">
-          <div class="th-field">
-            <label for="cfgGas">MQ-2 Limit</label>
-            <input type="number" id="cfgGas" value="185" onchange="saveThresholds()" />
-          </div>
-          <div class="th-field">
-            <label for="cfgCo2">MQ-135 Limit</label>
-            <input type="number" id="cfgCo2" value="250" onchange="saveThresholds()" />
-          </div>
-          <div class="th-field">
-            <label for="cfgTemp">Temp (&deg;C)</label>
-            <input type="number" id="cfgTemp" value="40" onchange="saveThresholds()" />
-          </div>
-        </div>
-
-        <div class="log-feed" id="logFeed"></div>
+        <div class="log-stream" id="logFeed"></div>
       </div>
     </section>
   </div>
@@ -1627,11 +1549,9 @@
     const FIREBASE_URL = "https://project-mte514-default-rtdb.firebaseio.com";
     const VALID_PASSCODES = ["514", "admin514", "1234"];
 
-    let thresholds = {
-      gas: Number(localStorage.getItem("mte514_gas")) || 185,
-      co2: Number(localStorage.getItem("mte514_co2")) || 250,
-      temp: Number(localStorage.getItem("mte514_temp")) || 40
-    };
+    let activeGasLimit = 185;
+    let activeCo2Limit = 250;
+    const TEMP_LIMIT = 40.0;
 
     let isDemoMode = false;
     let demoData = {
@@ -1639,9 +1559,14 @@
       humidity: 48,
       gas: 155,
       co2: 170,
+      gas_limit: 185,
+      co2_limit: 250,
       noise: 45,
       flame: false,
       flame_zone: 0,
+      relay_fan: false,
+      relay_m1: true,
+      relay_m2: true,
       heartbeat: 100
     };
 
@@ -1653,34 +1578,29 @@
     let telemetryHistory = [];
     let incidentLogs = [];
 
-    // ================= AUTH PORTAL =================
+    // ================= AUTHENTICATION =================
     function initPortal() {
       if (sessionStorage.getItem("mte514_auth") === "true") {
         document.getElementById("loginOverlay").classList.add("hidden");
       }
-      document.getElementById("cfgGas").value = thresholds.gas;
-      document.getElementById("cfgCo2").value = thresholds.co2;
-      document.getElementById("cfgTemp").value = thresholds.temp;
-      document.getElementById("subGas").textContent = `Trigger Threshold ≥ ${thresholds.gas}`;
-      document.getElementById("subCo2").textContent = `Trigger Threshold ≥ ${thresholds.co2}`;
     }
 
     function handleLogin(e) {
       e.preventDefault();
       const val = document.getElementById("accessPassword").value.trim();
       const err = document.getElementById("loginError");
-      const stage = document.getElementById("portalStage");
+      const shell = document.getElementById("loginShell");
 
       if (VALID_PASSCODES.includes(val)) {
         sessionStorage.setItem("mte514_auth", "true");
         err.style.display = "none";
         document.getElementById("loginOverlay").classList.add("hidden");
-        addLog("Operator unlocked SCADA Control Room.", "safe");
+        addLog("Operator authenticated into MTE-514 SCADA HMI.", "safe");
       } else {
         err.style.display = "block";
-        stage.classList.remove("shake");
-        void stage.offsetWidth;
-        stage.classList.add("shake");
+        shell.classList.remove("shake");
+        void shell.offsetWidth;
+        shell.classList.add("shake");
       }
     }
 
@@ -1695,22 +1615,22 @@
       inp.type = inp.type === "password" ? "text" : "password";
     }
 
-    // ================= DEMO SIMULATOR MODE =================
+    // ================= DEMO SANDBOX =================
     function toggleDemoMode() {
       isDemoMode = !isDemoMode;
       const btn = document.getElementById("demoModeBtn");
-      const bar = document.getElementById("demoBar");
+      const strip = document.getElementById("demoStrip");
       if (isDemoMode) {
-        btn.textContent = "Mode: DEMO SIMULATOR";
-        btn.classList.add("demo-active");
-        bar.classList.add("visible");
-        addLog("Switched to Interactive Demo Simulator mode.", "info");
-        renderTelemetry(demoData, { fan: false, alarm: false, cooling: false });
+        btn.textContent = "Mode: DEMO SANDBOX";
+        btn.classList.add("demo-on");
+        strip.classList.add("visible");
+        addLog("Switched to Interactive Simulation Sandbox.", "info");
+        simulateScenario("safe");
       } else {
         btn.textContent = "Mode: LIVE CLOUD";
-        btn.classList.remove("demo-active");
-        bar.classList.remove("visible");
-        addLog("Switched back to Live Firebase Cloud sync.", "safe");
+        btn.classList.remove("demo-on");
+        strip.classList.remove("visible");
+        addLog("Reconnected to Live Firebase Cloud RTDB.", "safe");
         fetchTelemetry();
       }
     }
@@ -1727,24 +1647,31 @@
       if (type === "fire1") {
         demoData.flame = true;
         demoData.flame_zone = 1;
-      } else if (type === "fire3") {
+      } else if (type === "fire4") {
         demoData.flame = true;
-        demoData.flame_zone = 3;
+        demoData.flame_zone = 4;
       } else if (type === "gas") {
-        demoData.gas = thresholds.gas + 35;
+        demoData.gas = 215;
       } else if (type === "co2") {
-        demoData.co2 = thresholds.co2 + 60;
+        demoData.co2 = 290;
       } else if (type === "noise") {
         demoData.noise = 92;
       }
-      renderTelemetry(demoData, {
-        fan: document.getElementById("ctrlFan").checked,
-        alarm: document.getElementById("ctrlAlarm").checked,
-        cooling: document.getElementById("ctrlCooling").checked
-      });
+
+      const danger = demoData.flame || demoData.gas >= demoData.gas_limit || demoData.co2 >= demoData.co2_limit;
+      const cFan = document.getElementById("ctrlFan").checked;
+      const cM1  = document.getElementById("ctrlStopM1").checked;
+      const cM2  = document.getElementById("ctrlStopM2").checked;
+      const cAlm = document.getElementById("ctrlAlarm").checked;
+
+      demoData.relay_fan = danger || cFan;
+      demoData.relay_m1  = !danger && !cM1;
+      demoData.relay_m2  = !danger && !cM2;
+
+      renderTelemetry(demoData, { fan: cFan, alarm: cAlm, stop_m1: cM1, cooling: cM2 });
     }
 
-    // ================= CHART =================
+    // ================= DUAL-AXIS CHART =================
     const chartCtx = document.getElementById("telemetryChart").getContext("2d");
     const telemetryChart = new Chart(chartCtx, {
       type: "line",
@@ -1752,7 +1679,8 @@
         labels: [],
         datasets: [
           {
-            label: "MQ-2 Gas",
+            label: "MQ-2 Gas (ADC)",
+            yAxisID: "y",
             data: [],
             borderColor: "#06b6d4",
             backgroundColor: "rgba(6, 182, 212, 0.14)",
@@ -1762,7 +1690,8 @@
             pointRadius: 2
           },
           {
-            label: "MQ-135 CO2",
+            label: "MQ-135 CO2 (ADC)",
+            yAxisID: "y",
             data: [],
             borderColor: "#a855f7",
             borderWidth: 2,
@@ -1771,7 +1700,8 @@
             pointRadius: 2
           },
           {
-            label: "Temp (°C)",
+            label: "Temperature (°C)",
+            yAxisID: "y1",
             data: [],
             borderColor: "#f59e0b",
             borderWidth: 2,
@@ -1789,8 +1719,24 @@
           legend: { labels: { color: "#cbd5e1", font: { size: 11 } } }
         },
         scales: {
-          x: { ticks: { color: "#64748b", maxTicksLimit: 8 }, grid: { color: "rgba(148, 163, 184, 0.08)" } },
-          y: { ticks: { color: "#64748b" }, grid: { color: "rgba(148, 163, 184, 0.08)" } }
+          x: {
+            ticks: { color: "#64748b", maxTicksLimit: 8 },
+            grid: { color: "rgba(148, 163, 184, 0.08)" }
+          },
+          y: {
+            type: "linear",
+            position: "left",
+            ticks: { color: "#38bdf8" },
+            grid: { color: "rgba(148, 163, 184, 0.08)" }
+          },
+          y1: {
+            type: "linear",
+            position: "right",
+            min: 0,
+            max: 60,
+            ticks: { color: "#fbbf24" },
+            grid: { drawOnChartArea: false }
+          }
         }
       }
     });
@@ -1826,44 +1772,8 @@
       } catch (e) {}
     }
 
-    // ================= THRESHOLDS, CONTROLS & LOGS =================
-    function saveThresholds() {
-      thresholds.gas = Number(document.getElementById("cfgGas").value) || 185;
-      thresholds.co2 = Number(document.getElementById("cfgCo2").value) || 250;
-      thresholds.temp = Number(document.getElementById("cfgTemp").value) || 40;
-      localStorage.setItem("mte514_gas", thresholds.gas);
-      localStorage.setItem("mte514_co2", thresholds.co2);
-      localStorage.setItem("mte514_temp", thresholds.temp);
-      document.getElementById("subGas").textContent = `Trigger Threshold ≥ ${thresholds.gas}`;
-      document.getElementById("subCo2").textContent = `Trigger Threshold ≥ ${thresholds.co2}`;
-      addLog(`Alert thresholds updated (Gas: ${thresholds.gas}, CO2: ${thresholds.co2}, Temp: ${thresholds.temp}°C).`, "info");
-    }
-
+    // ================= CLOUD CONTROLS & LOGS =================
     async function sendControl(key, value) {
-      if (isDemoMode) {
-        renderTelemetry(demoData, {
-          fan: document.getElementById("ctrlFan").checked,
-          alarm: document.getElementById("ctrlAlarm").checked,
-          cooling: document.getElementById("ctrlCooling").checked
-        });
-        return;
-      }
-      try {
-        await fetch(`${FIREBASE_URL}/factory_514/controls.json`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ [key]: value })
-        });
-        addLog(`Remote switch [${key.toUpperCase()}] set to ${value ? "ON" : "OFF"}.`, value ? "danger" : "info");
-      } catch (e) {
-        addLog("Cloud control update failed.", "danger");
-      }
-    }
-
-    async function resetAllOverrides() {
-      document.getElementById("ctrlFan").checked = false;
-      document.getElementById("ctrlAlarm").checked = false;
-      document.getElementById("ctrlCooling").checked = false;
       if (isDemoMode) {
         simulateScenario("safe");
         return;
@@ -1872,18 +1782,54 @@
         await fetch(`${FIREBASE_URL}/factory_514/controls.json`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ fan: false, alarm: false, light: false, cooling: false })
+          body: JSON.stringify({ [key]: value })
         });
-        addLog("All remote overrides reset to AUTO.", "safe");
+        addLog(`Operator command [${key.toUpperCase()}] -> ${value ? "ON" : "OFF"}.`, value ? "danger" : "info");
+      } catch (e) {
+        addLog("Failed to transmit control command.", "danger");
+      }
+    }
+
+    async function triggerRecalibrate() {
+      if (isDemoMode) {
+        addLog("Demo sensor baseline recalibrated.", "safe");
+        return;
+      }
+      try {
+        await fetch(`${FIREBASE_URL}/factory_514/controls.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ recalibrate: true })
+        });
+        addLog("Sent remote recalibration command to ESP32-S3.", "info");
+      } catch (e) {}
+    }
+
+    async function resetAllOverrides() {
+      document.getElementById("ctrlFan").checked = false;
+      document.getElementById("ctrlAlarm").checked = false;
+      document.getElementById("ctrlStopM1").checked = false;
+      document.getElementById("ctrlStopM2").checked = false;
+      if (isDemoMode) {
+        simulateScenario("safe");
+        return;
+      }
+      try {
+        await fetch(`${FIREBASE_URL}/factory_514/controls.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fan: false, alarm: false, stop_m1: false, cooling: false })
+        });
+        addLog("All remote overrides cleared to AUTO.", "safe");
       } catch (e) {}
     }
 
     function addLog(msg, level = "info") {
       const t = new Date().toLocaleTimeString("en-GB", { hour12: false });
       incidentLogs.unshift({ t, msg, level });
-      if (incidentLogs.length > 35) incidentLogs.pop();
+      if (incidentLogs.length > 40) incidentLogs.pop();
       document.getElementById("logFeed").innerHTML = incidentLogs.map(item => `
-        <div class="log-entry ${item.level}">
+        <div class="log-row ${item.level}">
           <span class="mono" style="color: #64748b; font-weight: 700;">[${item.t}]</span>
           <span>${item.msg}</span>
         </div>
@@ -1897,20 +1843,20 @@
 
     function exportCSV() {
       if (!telemetryHistory.length) return;
-      let csv = "Time,Temp_C,Humidity_Pct,Gas_MQ2,CO2_MQ135,Noise_dB,Flame,Zone\n";
+      let csv = "Time,Temp_C,Humidity_Pct,Gas_MQ2,Gas_Limit,CO2_MQ135,CO2_Limit,Noise_dB,Flame,Zone\n";
       telemetryHistory.forEach(r => {
-        csv += `${r.time},${r.temp},${r.hum},${r.gas},${r.co2},${r.noise},${r.flame},${r.zone}\n`;
+        csv += `${r.time},${r.temp},${r.hum},${r.gas},${r.gasLim},${r.co2},${r.co2Lim},${r.noise},${r.flame},${r.zone}\n`;
       });
       const blob = new Blob([csv], { type: "text/csv" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `MTE514_Factory_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `MTE514_Telemetry_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    // ================= TELEMETRY FETCH & VISUAL RENDER =================
+    // ================= TELEMETRY POLLING & RENDER =================
     async function fetchTelemetry() {
       if (isDemoMode) return;
       try {
@@ -1923,13 +1869,14 @@
 
         document.getElementById("ctrlFan").checked = !!controls.fan;
         document.getElementById("ctrlAlarm").checked = !!controls.alarm;
-        document.getElementById("ctrlCooling").checked = !!controls.cooling;
+        document.getElementById("ctrlStopM1").checked = !!controls.stop_m1;
+        document.getElementById("ctrlStopM2").checked = !!controls.cooling;
 
         if (sensors) {
           renderTelemetry(sensors, controls);
         }
       } catch (err) {
-        document.getElementById("espDot").className = "status-dot offline";
+        document.getElementById("espDot").className = "led-dot offline";
         document.getElementById("espStatusText").textContent = "CLOUD RETRYING...";
       }
     }
@@ -1944,32 +1891,37 @@
       const flameZone = Number(sensors.flame_zone ?? 0);
       const hb = Number(sensors.heartbeat ?? 0);
 
-      // Connection Status
+      // Sync exact auto-calibrated thresholds from ESP32-S3
+      if (sensors.gas_limit) activeGasLimit = Number(sensors.gas_limit);
+      if (sensors.co2_limit) activeCo2Limit = Number(sensors.co2_limit);
+
+      document.getElementById("subGas").textContent = `Calibrated Trip ≥ ${activeGasLimit}`;
+      document.getElementById("subCo2").textContent = `Calibrated Trip ≥ ${activeCo2Limit}`;
+      document.getElementById("calibSyncLabel").textContent = `SYNCED LIMITS -> GAS: ${activeGasLimit} | CO2: ${activeCo2Limit}`;
+
       if (lastHeartbeat === null || hb !== lastHeartbeat) {
         lastHeartbeat = hb;
         lastHeartbeatTime = Date.now();
       }
       const online = isDemoMode || (Date.now() - lastHeartbeatTime < 9000);
-      document.getElementById("espDot").className = online ? "status-dot live" : "status-dot offline";
+      document.getElementById("espDot").className = online ? "led-dot live" : "led-dot offline";
       document.getElementById("espStatusText").textContent = isDemoMode
         ? "SIMULATOR ACTIVE"
         : online ? "ESP32-S3 ONLINE" : "ESP32-S3 STANDBY";
       document.getElementById("hbDisplay").textContent = `HB: #${hb}`;
 
-      // Evaluate Hazards
-      const isGasHigh = gas >= thresholds.gas;
-      const isCo2High = co2 >= thresholds.co2;
-      const isTempHigh = temp >= thresholds.temp;
+      const isGasHigh = gas >= activeGasLimit;
+      const isCo2High = co2 >= activeCo2Limit;
+      const isTempHigh = temp >= TEMP_LIMIT;
       const isNoiseHigh = noise >= 85;
       const criticalDanger = flame || isGasHigh || isCo2High || isTempHigh;
 
-      // Update Hardware Sensor Cards (Values Underneath Pictures)
+      // 1. Flame Sensor Unit
       document.getElementById("valFlame").textContent = flame ? `FIRE #${flameZone}` : "SAFE";
-      document.getElementById("subFlame").textContent = flame ? `IR Flame Detected on Sensor D${flameZone}` : "All 5 IR Channels Standby";
-      document.getElementById("barFlame").style.width = flame ? "100%" : "12%";
-      setHwCardState("cardFlame", "pillFlame", flame, "FIRE!", "CLEAR");
+      document.getElementById("subFlame").textContent = flame ? `IR Flame Triggered on D${flameZone}` : "All 5 Optical Channels Standby";
+      document.getElementById("barFlame").style.width = flame ? "100%" : "10%";
+      setUnitAlert("cardFlame", "pillFlame", flame, "FIRE!", "CLEAR");
 
-      // Light up specific IR LED inside the Flame Sensor Hardware SVG!
       for (let i = 1; i <= 5; i++) {
         const grp = document.getElementById(`svgFlameLed${i}`);
         const rect = grp.querySelector("rect");
@@ -1983,24 +1935,28 @@
         }
       }
 
+      // 2. MQ-2 Gas Unit
       document.getElementById("valGas").textContent = gas;
-      document.getElementById("barGas").style.width = `${Math.min(100, (gas / Math.max(350, thresholds.gas * 1.5)) * 100)}%`;
-      setHwCardState("cardGas", "pillGas", isGasHigh, "GAS LEAK", "SAFE");
+      document.getElementById("barGas").style.width = `${Math.min(100, (gas / Math.max(300, activeGasLimit * 1.4)) * 100)}%`;
+      setUnitAlert("cardGas", "pillGas", isGasHigh, "GAS LEAK", "SAFE");
 
+      // 3. MQ-135 CO2 Unit
       document.getElementById("valCo2").textContent = co2;
-      document.getElementById("barCo2").style.width = `${Math.min(100, (co2 / Math.max(450, thresholds.co2 * 1.5)) * 100)}%`;
-      setHwCardState("cardCo2", "pillCo2", isCo2High, "HIGH CO2", "CLEAN");
+      document.getElementById("barCo2").style.width = `${Math.min(100, (co2 / Math.max(400, activeCo2Limit * 1.4)) * 100)}%`;
+      setUnitAlert("cardCo2", "pillCo2", isCo2High, "HIGH CO2", "CLEAN");
 
+      // 4. DHT22 Unit
       document.getElementById("valTemp").textContent = temp.toFixed(1);
       document.getElementById("valHumInline").textContent = `/ ${Math.round(hum)}%`;
       document.getElementById("barTemp").style.width = `${Math.min(100, (temp / 60) * 100)}%`;
-      setHwCardState("cardTemp", "pillTemp", isTempHigh, "OVERHEAT", "NORMAL");
+      setUnitAlert("cardTemp", "pillTemp", isTempHigh, "OVERHEAT", "NORMAL");
 
+      // 5. Sound Unit
       document.getElementById("valNoise").textContent = noise;
       document.getElementById("barNoise").style.width = `${Math.min(100, noise)}%`;
-      setHwCardState("cardNoise", "pillNoise", isNoiseHigh, "LOUD PEAK", "QUIET");
+      setUnitAlert("cardNoise", "pillNoise", isNoiseHigh, "HIGH dB", "QUIET");
 
-      // Update 5-Zone Chips & Digital Twin Floor Sectors
+      // Floor Zones
       for (let z = 1; z <= 5; z++) {
         const chip = document.getElementById(`zChip${z}`);
         const stat = document.getElementById(`zStat${z}`);
@@ -2025,24 +1981,25 @@
         }
       }
 
-      // Update Interactive Digital Twin Machines & Fan
-      const fanActive = criticalDanger || Boolean(controls.fan);
-      const m1Active = !criticalDanger;
-      const m2Active = !criticalDanger && !Boolean(controls.cooling);
+      // Use real hardware relay feedback if available, fallback to computed interlock state
+      const fanActive = (sensors.relay_fan !== undefined) ? Boolean(sensors.relay_fan) : (criticalDanger || Boolean(controls.fan));
+      const m1Active  = (sensors.relay_m1  !== undefined) ? Boolean(sensors.relay_m1)  : (!criticalDanger && !Boolean(controls.stop_m1));
+      const m2Active  = (sensors.relay_m2  !== undefined) ? Boolean(sensors.relay_m2)  : (!criticalDanger && !Boolean(controls.cooling));
 
-      const fanBlades = document.getElementById("twinFanBlades");
+      // Digital Twin Fan & Lamp 1
+      const fanRotor = document.getElementById("twinFanRotor");
       const twinLamp1 = document.getElementById("twinLamp1");
       const twinFanBox = document.getElementById("twinFanBox");
       const twinFanText = document.getElementById("twinFanText");
 
       if (fanActive) {
-        fanBlades.classList.add("running");
+        fanRotor.classList.add("spinning");
         twinLamp1.setAttribute("fill", "#f59e0b");
         twinFanBox.setAttribute("stroke", "#f59e0b");
         twinFanText.setAttribute("fill", "#fcd34d");
         twinFanText.textContent = "ACTIVE (ON)";
       } else {
-        fanBlades.classList.remove("running");
+        fanRotor.classList.remove("spinning");
         twinLamp1.setAttribute("fill", "#1e293b");
         twinFanBox.setAttribute("stroke", "#334155");
         twinFanText.setAttribute("fill", "#94a3b8");
@@ -2052,55 +2009,61 @@
       updateTwinMachine("twinM1Box", "twinM1Gear", "twinLamp3", "twinM1Text", m1Active);
       updateTwinMachine("twinM2Box", "twinM2Gear", "twinLamp4", "twinM2Text", m2Active);
 
-      // Update Relay Badges
       const b1 = document.getElementById("badgeCh1");
       b1.textContent = fanActive ? "ACTIVE (ON)" : "STANDBY";
-      b1.className = `badge-state ${fanActive ? "on-warn" : "off-standby"}`;
+      b1.className = `pill-state ${fanActive ? "warn" : "idle"}`;
 
       const b3 = document.getElementById("badgeCh3");
       b3.textContent = m1Active ? "RUNNING" : "CUTOFF (OFF)";
-      b3.className = `badge-state ${m1Active ? "on-safe" : "off-trip"}`;
+      b3.className = `pill-state ${m1Active ? "run" : "trip"}`;
 
       const b4 = document.getElementById("badgeCh4");
       b4.textContent = m2Active ? "RUNNING" : "CUTOFF (OFF)";
-      b4.className = `badge-state ${m2Active ? "on-safe" : "off-trip"}`;
+      b4.className = `pill-state ${m2Active ? "run" : "trip"}`;
 
-      // Update Emergency Banner
-      const banner = document.getElementById("alertBanner");
-      const bIcon = document.getElementById("bannerIcon");
-      const bTitle = document.getElementById("bannerTitle");
-      const bSub = document.getElementById("bannerSub");
-      const twinLbl = document.getElementById("twinStatusLabel");
+      // Master Alarm Banner
+      const banner = document.getElementById("alarmBanner");
+      const aIcon  = document.getElementById("alarmIcon");
+      const aTitle = document.getElementById("alarmTitle");
+      const aDesc  = document.getElementById("alarmDesc");
+      const twinHdr = document.getElementById("twinHeaderState");
+
+      banner.classList.remove("danger", "warning");
 
       if (criticalDanger) {
         banner.classList.add("danger");
-        bIcon.innerHTML = "&#9888;";
-        twinLbl.textContent = "PLANT FLOOR: EMERGENCY CUTOFF ENGAGED";
+        aIcon.innerHTML = "&#9888;";
+        twinHdr.textContent = "MODE: EMERGENCY INTERLOCK TRIP";
         if (flame) {
-          bTitle.textContent = `CRITICAL FIRE ALERT — ZONE #${flameZone} TRIGGERED`;
-          bSub.textContent = "Ambulance siren active. Exhaust fan running and Machines 1 & 2 power isolated.";
+          aTitle.textContent = `CRITICAL FIRE ALERT — ZONE #${flameZone} ACTIVE`;
+          aDesc.textContent = "Ambulance siren engaged. Exhaust fan running and Machines 1 & 2 power isolated.";
         } else if (isGasHigh) {
-          bTitle.textContent = `GAS LEAK DETECTED — MQ-2 READING: ${gas}`;
-          bSub.textContent = "Gas extraction fan running. Production machines cut off immediately.";
+          aTitle.textContent = `COMBUSTIBLE GAS LEAK — MQ-2: ${gas} (Limit: ${activeGasLimit})`;
+          aDesc.textContent = "Gas extraction fan active. Production lines isolated to prevent ignition.";
         } else if (isCo2High) {
-          bTitle.textContent = `HIGH AIR EMISSIONS / CO2 — MQ-135: ${co2}`;
-          bSub.textContent = "Ventilation fan active and production machines paused.";
+          aTitle.textContent = `HIGH AIR EMISSIONS / CO2 — MQ-135: ${co2} (Limit: ${activeCo2Limit})`;
+          aDesc.textContent = "Ventilation active and production machines paused.";
         } else {
-          bTitle.textContent = `HIGH TEMPERATURE WARNING — ${temp.toFixed(1)}°C`;
-          bSub.textContent = "Thermal threshold exceeded. Safety interlocks engaged.";
+          aTitle.textContent = `HIGH TEMPERATURE WARNING — ${temp.toFixed(1)}°C`;
+          aDesc.textContent = "Thermal limit exceeded. Safety interlocks engaged.";
         }
         triggerWebBeep();
+      } else if (controls.alarm) {
+        banner.classList.add("warning");
+        aIcon.innerHTML = "&#9888;";
+        twinHdr.textContent = "MODE: MANUAL EVACUATION DRILL";
+        aTitle.textContent = "MANUAL EVACUATION SIREN ACTIVE — OPERATOR OVERRIDE";
+        aDesc.textContent = "Dual factory buzzers triggered manually from SCADA control room.";
       } else {
-        banner.classList.remove("danger");
-        bIcon.innerHTML = "&#10003;";
-        twinLbl.textContent = "PLANT FLOOR: NORMAL OPERATION";
-        bTitle.textContent = "SYSTEM NORMAL — ALL FACTORY ZONES SECURE";
-        bSub.textContent = "5-Channel IR Flame Array clear. Production Machines 1 & 2 powered ON.";
+        aIcon.innerHTML = "&#10003;";
+        twinHdr.textContent = "MODE: NORMAL PRODUCTION";
+        aTitle.textContent = "SYSTEM NOMINAL — ALL PRODUCTION LINES RUNNING";
+        aDesc.textContent = "5-Zone IR Flame Array clear. Combustible gas & air emissions within calibrated baseline.";
       }
 
       if (criticalDanger && !prevHazard) {
-        const why = flame ? `Fire on Zone #${flameZone}` : isGasHigh ? `Gas Leak (${gas})` : isCo2High ? `CO2 High (${co2})` : `High Temp (${temp}°C)`;
-        addLog(`HAZARD TRIP: ${why} -> Machines 1 & 2 cut off.`, "danger");
+        const reason = flame ? `Fire on Zone #${flameZone}` : isGasHigh ? `Gas Leak (${gas}/${activeGasLimit})` : isCo2High ? `High CO2 (${co2}/${activeCo2Limit})` : `High Temp (${temp}°C)`;
+        addLog(`EMERGENCY TRIP: ${reason} -> Machines 1 & 2 cut off.`, "danger");
       } else if (!criticalDanger && prevHazard) {
         addLog("Hazard cleared. Factory floor returned to normal.", "safe");
       }
@@ -2108,7 +2071,9 @@
 
       // Update Chart
       const timeNow = new Date().toLocaleTimeString("en-GB", { hour12: false });
-      telemetryHistory.push({ time: timeNow, temp, hum, gas, co2, noise, flame, zone: flameZone });
+      telemetryHistory.push({
+        time: timeNow, temp, hum, gas, gasLim: activeGasLimit, co2, co2Lim: activeCo2Limit, noise, flame, zone: flameZone
+      });
       if (telemetryHistory.length > 200) telemetryHistory.shift();
 
       telemetryChart.data.labels.push(timeNow);
@@ -2123,14 +2088,14 @@
       telemetryChart.update();
     }
 
-    function setHwCardState(cardId, pillId, isAlert, alertTxt, safeTxt) {
+    function setUnitAlert(cardId, pillId, isAlert, alertTxt, safeTxt) {
       const card = document.getElementById(cardId);
       const pill = document.getElementById(pillId);
       if (isAlert) {
-        card.classList.add("critical");
+        card.classList.add("alert");
         pill.textContent = alertTxt;
       } else {
-        card.classList.remove("critical");
+        card.classList.remove("alert");
         pill.textContent = safeTxt;
       }
     }
@@ -2143,14 +2108,14 @@
 
       if (isRunning) {
         box.setAttribute("stroke", "#10b981");
-        gear.classList.remove("stopped");
+        gear.classList.remove("halted");
         gear.setAttribute("stroke", "#10b981");
         lamp.setAttribute("fill", "#10b981");
         txt.setAttribute("fill", "#6ee7b7");
         txt.textContent = "RUNNING";
       } else {
         box.setAttribute("stroke", "#ef4444");
-        gear.classList.add("stopped");
+        gear.classList.add("halted");
         gear.setAttribute("stroke", "#ef4444");
         lamp.setAttribute("fill", "#ef4444");
         txt.setAttribute("fill", "#fca5a5");
@@ -2163,7 +2128,7 @@
     }, 1000);
 
     initPortal();
-    addLog("SCADA Dashboard ready. Connected to /factory_514.", "info");
+    addLog("SCADA HMI initialized. Synchronizing with /factory_514.", "info");
     fetchTelemetry();
     setInterval(fetchTelemetry, 1500);
   </script>
