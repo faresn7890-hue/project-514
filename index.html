@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MTE-514 | Live Hardware SCADA &amp; Factory Telemetry</title>
+  <title>MTE-514 | Real-Time Hardware SCADA &amp; Factory Telemetry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -410,7 +410,7 @@
       gap: 14px;
       border: 1px solid rgba(16, 185, 129, 0.35);
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), var(--bg-panel));
-      transition: all 0.25s ease;
+      transition: all 0.2s ease;
     }
 
     .alarm-banner.standby {
@@ -478,7 +478,6 @@
       color: #fecaca;
     }
 
-    /* Section Header */
     .sec-bar {
       display: flex;
       align-items: center;
@@ -501,7 +500,7 @@
       color: #38bdf8;
     }
 
-    /* ================= 5 HARDWARE SENSOR MODULES (PICTURE + LIVE VALUE) ================= */
+    /* ================= 5 HARDWARE SENSOR MODULES ================= */
     .sensors-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -616,7 +615,7 @@
       width: 30%;
       border-radius: 999px;
       background: linear-gradient(90deg, #2563eb, #06b6d4);
-      transition: width 0.35s ease;
+      transition: width 0.25s ease;
     }
 
     .sensor-unit.alert .gauge-fill {
@@ -702,7 +701,7 @@
       border-radius: 10px;
       padding: 9px 6px;
       text-align: center;
-      transition: all 0.25s;
+      transition: all 0.2s;
     }
 
     .zone-tile .dot {
@@ -741,7 +740,6 @@
       color: #fca5a5;
     }
 
-    /* Relay Interlock List */
     .interlock-stack {
       display: flex;
       flex-direction: column;
@@ -801,7 +799,6 @@
       border: 1px solid rgba(239, 68, 68, 0.5);
     }
 
-    /* Remote Operator Switches */
     .override-stack {
       display: flex;
       flex-direction: column;
@@ -849,7 +846,7 @@
       background: #1e293b;
       border: 1px solid rgba(148, 163, 184, 0.3);
       border-radius: 999px;
-      transition: 0.22s;
+      transition: 0.2s;
     }
 
     .slider::before {
@@ -861,7 +858,7 @@
       bottom: 3px;
       background: #cbd5e1;
       border-radius: 50%;
-      transition: 0.22s;
+      transition: 0.2s;
     }
 
     input:checked + .slider {
@@ -949,9 +946,9 @@
   <div id="loginOverlay">
     <div class="hmi-login-shell" id="loginShell">
       <div class="hmi-top-title">
-        <div class="hmi-tag">MTE-514 Hardware-Verified SCADA • Zero-Prediction Telemetry</div>
+        <div class="hmi-tag">MTE-514 Real-Time Stream SCADA • Sub-Second Hardware Mirror</div>
         <h1>Smart Factory Hazard &amp; Interlock Control</h1>
-        <p>Direct ESP32-S3 GPIO Pin Mirror • Synchronized Baseline Calibration • Automated Safety Cutoff</p>
+        <p>Direct ESP32-S3 GPIO Pin Mirror • Instant Event Push • Automated Safety Cutoff</p>
       </div>
 
       <div class="plant-showcase-grid">
@@ -1019,7 +1016,7 @@
 
             <rect x="122" y="114" width="88" height="66" rx="6" fill="#070c17" stroke="#3b82f6" stroke-width="1.4" />
             <text x="166" y="135" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">ESP32-S3</text>
-            <text x="166" y="149" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8">SOURCE OF TRUTH</text>
+            <text x="166" y="149" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="8">KEEP-ALIVE TLS</text>
             <circle cx="151" cy="165" r="3.5" fill="#10b981" />
             <circle cx="166" cy="165" r="3.5" fill="#06b6d4" />
             <circle cx="181" cy="165" r="3.5" fill="#3b82f6" />
@@ -1033,7 +1030,7 @@
             <text x="387" y="170" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">LINE 2 (CH4)</text>
 
             <text x="280" y="212" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">
-              1:1 PHYSICAL HARDWARE TELEMETRY &amp; REAL PIN MIRROR
+              REAL-TIME SSE STREAMING • ZERO-POLLING LATENCY
             </text>
           </svg>
         </div>
@@ -1080,7 +1077,7 @@
       <div class="auth-console">
         <div class="auth-console-header">
           <span>Operator Access Authentication</span>
-          <span class="mono" style="color: #6ee7b7;">RTDB: /factory_514</span>
+          <span class="mono" style="color: #6ee7b7;">STREAM: /factory_514</span>
         </div>
         <form onsubmit="handleLogin(event)">
           <div class="auth-row">
@@ -1107,14 +1104,14 @@
         <div class="station-id mono">MTE-514</div>
         <div>
           <h1>Industrial Safety &amp; Environmental SCADA HMI</h1>
-          <p>1:1 Hardware-Verified Mirror • Zero Frontend Guessing • Real ESP32-S3 Relay States</p>
+          <p>Live SSE Push Stream • Sub-Second Hardware Mirror • Real ESP32-S3 Relay States</p>
         </div>
       </div>
 
       <div class="topbar-controls">
         <div class="telemetry-pill">
           <span class="led-dot offline" id="espDot"></span>
-          <span id="espStatusText">WAITING FOR ESP32-S3...</span>
+          <span id="espStatusText">OPENING STREAM...</span>
         </div>
         <div class="telemetry-pill mono" id="clockDisplay">--:--:--</div>
         <button class="hmi-btn" id="soundToggleBtn" onclick="toggleWebAudio()">Web Siren: OFF</button>
@@ -1128,14 +1125,14 @@
       <div class="alarm-left">
         <div class="alarm-icon" id="alarmIcon">&#8987;</div>
         <div>
-          <div class="alarm-title" id="alarmTitle">SYNCHRONIZING WITH ESP32-S3 HARDWARE...</div>
-          <div class="alarm-desc" id="alarmDesc">Reading calibrated sensor baselines and live relay pin states from /factory_514.</div>
+          <div class="alarm-title" id="alarmTitle">CONNECTING TO REAL-TIME STREAM...</div>
+          <div class="alarm-desc" id="alarmDesc">Establishing instant SSE push channel with /factory_514.</div>
         </div>
       </div>
       <div class="mono" style="font-size: 12px; font-weight: 700;" id="hbDisplay">HB: #0</div>
     </div>
 
-    <!-- ================= 5 HARDWARE SENSOR MODULES (PICTURE + LIVE READING) ================= -->
+    <!-- ================= 5 HARDWARE SENSOR MODULES ================= -->
     <div class="sec-bar">
       <h2>Field Sensor Modules — Live Hardware Telemetry</h2>
       <span class="mono" id="calibSyncLabel">SYNCING CALIBRATION BASELINE FROM ESP32-S3...</span>
@@ -1289,9 +1286,8 @@
       </div>
     </section>
 
-    <!-- ================= PLANT FLOOR BLUEPRINT + REAL PIN MIRROR ================= -->
+    <!-- ================= PLANT FLOOR DIGITAL TWIN & REAL PIN MIRROR ================= -->
     <section class="workspace-split">
-      <!-- Left: Architectural Factory Floor Blueprint -->
       <div class="card-panel">
         <div class="card-panel-head">
           <h3>Plant Floor Digital Twin (Live Pin Feedback)</h3>
@@ -1303,7 +1299,7 @@
             <rect x="0" y="0" width="680" height="265" rx="10" fill="#060b14"/>
             <rect x="16" y="16" width="648" height="233" rx="8" fill="#0a111f" stroke="#1e293b" stroke-width="1.5"/>
 
-            <!-- CH1: Exhaust Fan & Lamp 1 (Strictly driven by sensors.relay_fan) -->
+            <!-- CH1: Exhaust Fan & Lamp 1 -->
             <g transform="translate(34, 30)">
               <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#334155" stroke-width="1.5" id="twinFanBox"/>
               <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH1 • EXHAUST + LAMP 1</text>
@@ -1319,7 +1315,7 @@
               <text x="122" y="82" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinFanText">OFF (STANDBY)</text>
             </g>
 
-            <!-- CH3: Production Line 1 (Strictly driven by sensors.relay_m1) -->
+            <!-- CH3: Production Line 1 -->
             <g transform="translate(244, 30)">
               <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM1Box"/>
               <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH3 • MACHINE 1 (LAMP 3)</text>
@@ -1328,7 +1324,7 @@
               <text x="122" y="82" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" id="twinM1Text">ON (RUNNING)</text>
             </g>
 
-            <!-- CH4: Production Line 2 (Strictly driven by sensors.relay_m2) -->
+            <!-- CH4: Production Line 2 -->
             <g transform="translate(454, 30)">
               <rect x="0" y="0" width="192" height="94" rx="9" fill="#0f172a" stroke="#10b981" stroke-width="1.5" id="twinM2Box"/>
               <text x="12" y="21" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">CH4 • MACHINE 2 (LAMP 4)</text>
@@ -1487,6 +1483,11 @@
     const FIREBASE_URL = "https://project-mte514-default-rtdb.firebaseio.com";
     const VALID_PASSCODES = ["514", "admin514", "1234"];
 
+    let liveState = {
+      sensors: null,
+      controls: {}
+    };
+
     let lastHeartbeat = null;
     let lastHeartbeatTime = Date.now();
     let prevHazard = false;
@@ -1494,6 +1495,8 @@
     let audioCtx = null;
     let telemetryHistory = [];
     let incidentLogs = [];
+    let lastChartUpdate = 0;
+    let eventSource = null;
 
     // ================= AUTHENTICATION =================
     function initPortal() {
@@ -1641,7 +1644,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ [key]: value })
         });
-        addLog(`Sent command [${key.toUpperCase()} = ${value ? "ON" : "OFF"}] -> Waiting for ESP32 confirmation.`, "info");
+        addLog(`Command [${key.toUpperCase()} = ${value ? "ON" : "OFF"}] transmitted.`, "info");
       } catch (e) {
         addLog("Failed to transmit command to cloud.", "danger");
       }
@@ -1654,7 +1657,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ recalibrate: true })
         });
-        addLog("Sent recalibration command to ESP32-S3.", "info");
+        addLog("Recalibration command sent to ESP32-S3.", "info");
       } catch (e) {}
     }
 
@@ -1669,7 +1672,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ fan: false, alarm: false, stop_m1: false, cooling: false })
         });
-        addLog("Cleared all remote commands to AUTO.", "safe");
+        addLog("All remote overrides cleared to AUTO.", "safe");
       } catch (e) {}
     }
 
@@ -1700,33 +1703,77 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `MTE514_RealHardware_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `MTE514_LiveStream_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    // ================= TELEMETRY POLLING & 1:1 HARDWARE MIRROR =================
-    async function fetchTelemetry() {
-      try {
-        const [sRes, cRes] = await Promise.all([
-          fetch(`${FIREBASE_URL}/factory_514/sensors.json`),
-          fetch(`${FIREBASE_URL}/factory_514/controls.json`)
-        ]);
-        const sensors = await sRes.json();
-        const controls = await cRes.json() || {};
-
-        document.getElementById("ctrlFan").checked = !!controls.fan;
-        document.getElementById("ctrlAlarm").checked = !!controls.alarm;
-        document.getElementById("ctrlStopM1").checked = !!controls.stop_m1;
-        document.getElementById("ctrlStopM2").checked = !!controls.cooling;
-
-        if (sensors) {
-          renderHardwareTruth(sensors, controls);
-        }
-      } catch (err) {
-        document.getElementById("espDot").className = "led-dot offline";
-        document.getElementById("espStatusText").textContent = "CLOUD RETRYING...";
+    // ================= REAL-TIME SSE PUSH STREAM (ZERO POLLING DELAY) =================
+    function connectRealtimeStream() {
+      if (eventSource) {
+        eventSource.close();
       }
+
+      eventSource = new EventSource(`${FIREBASE_URL}/factory_514.json`);
+
+      eventSource.addEventListener("put", (e) => {
+        const msg = JSON.parse(e.data);
+        applyStreamUpdate(msg.path, msg.data);
+      });
+
+      eventSource.addEventListener("patch", (e) => {
+        const msg = JSON.parse(e.data);
+        applyStreamPatch(msg.path, msg.data);
+      });
+
+      eventSource.onerror = () => {
+        document.getElementById("espDot").className = "led-dot offline";
+        document.getElementById("espStatusText").textContent = "RECONNECTING STREAM...";
+      };
+    }
+
+    function applyStreamUpdate(path, data) {
+      if (path === "/" && data) {
+        liveState.sensors = data.sensors || liveState.sensors;
+        liveState.controls = data.controls || {};
+      } else if (path === "/sensors") {
+        liveState.sensors = data;
+      } else if (path === "/controls") {
+        liveState.controls = data || {};
+      } else if (path.startsWith("/sensors/")) {
+        const key = path.replace("/sensors/", "");
+        if (!liveState.sensors) liveState.sensors = {};
+        liveState.sensors[key] = data;
+      } else if (path.startsWith("/controls/")) {
+        const key = path.replace("/controls/", "");
+        liveState.controls[key] = data;
+      }
+
+      syncControlSwitches();
+      if (liveState.sensors) {
+        renderHardwareTruth(liveState.sensors, liveState.controls);
+      }
+    }
+
+    function applyStreamPatch(path, data) {
+      if (!data) return;
+      if (path === "/sensors") {
+        liveState.sensors = Object.assign({}, liveState.sensors || {}, data);
+      } else if (path === "/controls") {
+        liveState.controls = Object.assign({}, liveState.controls || {}, data);
+      }
+      syncControlSwitches();
+      if (liveState.sensors) {
+        renderHardwareTruth(liveState.sensors, liveState.controls);
+      }
+    }
+
+    function syncControlSwitches() {
+      const c = liveState.controls || {};
+      document.getElementById("ctrlFan").checked    = !!c.fan;
+      document.getElementById("ctrlAlarm").checked  = !!c.alarm;
+      document.getElementById("ctrlStopM1").checked = !!c.stop_m1;
+      document.getElementById("ctrlStopM2").checked = !!c.cooling;
     }
 
     function renderHardwareTruth(sensors, controls) {
@@ -1739,36 +1786,31 @@
       const flameZone = Number(sensors.flame_zone ?? 0);
       const hb = Number(sensors.heartbeat ?? 0);
 
-      // Exact thresholds & baselines reported by the ESP32-S3 (Zero hardcoded 250!)
       const gasBase  = sensors.gas_base  !== undefined ? Number(sensors.gas_base)  : null;
       const co2Base  = sensors.co2_base  !== undefined ? Number(sensors.co2_base)  : null;
       const gasLimit = sensors.gas_limit !== undefined ? Number(sensors.gas_limit) : null;
       const co2Limit = sensors.co2_limit !== undefined ? Number(sensors.co2_limit) : null;
       const tempLimit = sensors.temp_limit !== undefined ? Number(sensors.temp_limit) : 40.0;
 
-      // Exact hazard booleans decided by the ESP32-S3 firmware (Zero frontend guessing!)
       const isGasHigh  = sensors.gas_alert  !== undefined ? Boolean(sensors.gas_alert)  : (gasLimit !== null && gas >= gasLimit);
       const isCo2High  = sensors.co2_alert  !== undefined ? Boolean(sensors.co2_alert)  : (co2Limit !== null && co2 >= co2Limit);
       const isTempHigh = sensors.temp_alert !== undefined ? Boolean(sensors.temp_alert) : (temp >= tempLimit);
       const isNoiseHigh = noise >= 85;
       const criticalDanger = flame || isGasHigh || isCo2High || isTempHigh;
 
-      // Exact physical relay pin states reported by the ESP32-S3 (GPIO 10, 12, 13)
       const fanActive = Boolean(sensors.relay_fan);
       const m1Active  = sensors.relay_m1 !== undefined ? Boolean(sensors.relay_m1) : true;
       const m2Active  = sensors.relay_m2 !== undefined ? Boolean(sensors.relay_m2) : true;
 
-      // Heartbeat & Online Check
       if (lastHeartbeat === null || hb !== lastHeartbeat) {
         lastHeartbeat = hb;
         lastHeartbeatTime = Date.now();
       }
-      const online = (Date.now() - lastHeartbeatTime < 9000);
+      const online = (Date.now() - lastHeartbeatTime < 6000);
       document.getElementById("espDot").className = online ? "led-dot live" : "led-dot offline";
-      document.getElementById("espStatusText").textContent = online ? "ESP32-S3 ONLINE" : "ESP32-S3 STANDBY";
+      document.getElementById("espStatusText").textContent = online ? "LIVE STREAM (ESP32-S3)" : "ESP32-S3 STANDBY";
       document.getElementById("hbDisplay").textContent = `HB: #${hb}`;
 
-      // Calibration Header & Sub-labels
       if (gasLimit !== null && co2Limit !== null) {
         document.getElementById("calibSyncLabel").textContent =
           `ESP32 CALIBRATED -> MQ2 LIMIT: ${gasLimit} | MQ135 LIMIT: ${co2Limit}`;
@@ -1776,10 +1818,6 @@
           gasBase !== null ? `Base: ${gasBase} | Trip ≥ ${gasLimit}` : `ESP32 Trip ≥ ${gasLimit}`;
         document.getElementById("subCo2").textContent =
           co2Base !== null ? `Base: ${co2Base} | Trip ≥ ${co2Limit}` : `ESP32 Trip ≥ ${co2Limit}`;
-      } else {
-        document.getElementById("calibSyncLabel").textContent = "WAITING FOR ESP32 CALIBRATION DATA...";
-        document.getElementById("subGas").textContent = "Syncing limit from board...";
-        document.getElementById("subCo2").textContent = "Syncing limit from board...";
       }
 
       // 1. Flame Sensor Unit
@@ -1850,7 +1888,7 @@
         }
       }
 
-      // Digital Twin Fan & Lamp 1 (Strictly reflects physical GPIO 10)
+      // Digital Twin Fan & Lamp 1
       const fanRotor = document.getElementById("twinFanRotor");
       const twinLamp1 = document.getElementById("twinLamp1");
       const twinFanBox = document.getElementById("twinFanBox");
@@ -1870,11 +1908,9 @@
         twinFanText.textContent = "OFF (STANDBY)";
       }
 
-      // Digital Twin Machines (Strictly reflects physical GPIO 12 & GPIO 13)
       updateTwinMachine("twinM1Box", "twinM1Gear", "twinLamp3", "twinM1Text", m1Active);
       updateTwinMachine("twinM2Box", "twinM2Gear", "twinLamp4", "twinM2Text", m2Active);
 
-      // Relay Status Cards
       const b1 = document.getElementById("badgeCh1");
       b1.textContent = fanActive ? "ON (ACTIVE)" : "OFF (STANDBY)";
       b1.className = `pill-state ${fanActive ? "warn" : "idle"}`;
@@ -1938,24 +1974,28 @@
       }
       prevHazard = criticalDanger;
 
-      // Update Chart
-      const timeNow = new Date().toLocaleTimeString("en-GB", { hour12: false });
-      telemetryHistory.push({
-        time: timeNow, temp, hum, gas, gasLim: gasLimit ?? "", co2, co2Lim: co2Limit ?? "",
-        noise, flame, zone: flameZone, fan: fanActive, m1: m1Active, m2: m2Active
-      });
-      if (telemetryHistory.length > 200) telemetryHistory.shift();
+      // Throttle chart redraw to max once every 900ms while keeping UI 100% instant
+      const nowMs = Date.now();
+      if (nowMs - lastChartUpdate >= 900) {
+        lastChartUpdate = nowMs;
+        const timeNow = new Date().toLocaleTimeString("en-GB", { hour12: false });
+        telemetryHistory.push({
+          time: timeNow, temp, hum, gas, gasLim: gasLimit ?? "", co2, co2Lim: co2Limit ?? "",
+          noise, flame, zone: flameZone, fan: fanActive, m1: m1Active, m2: m2Active
+        });
+        if (telemetryHistory.length > 250) telemetryHistory.shift();
 
-      telemetryChart.data.labels.push(timeNow);
-      telemetryChart.data.datasets[0].data.push(gas);
-      telemetryChart.data.datasets[1].data.push(co2);
-      telemetryChart.data.datasets[2].data.push(temp);
+        telemetryChart.data.labels.push(timeNow);
+        telemetryChart.data.datasets[0].data.push(gas);
+        telemetryChart.data.datasets[1].data.push(co2);
+        telemetryChart.data.datasets[2].data.push(temp);
 
-      if (telemetryChart.data.labels.length > 25) {
-        telemetryChart.data.labels.shift();
-        telemetryChart.data.datasets.forEach(d => d.data.shift());
+        if (telemetryChart.data.labels.length > 25) {
+          telemetryChart.data.labels.shift();
+          telemetryChart.data.datasets.forEach(d => d.data.shift());
+        }
+        telemetryChart.update();
       }
-      telemetryChart.update();
     }
 
     function setUnitAlert(cardId, pillId, isAlert, alertTxt, safeTxt) {
@@ -1995,12 +2035,16 @@
 
     setInterval(() => {
       document.getElementById("clockDisplay").textContent = new Date().toLocaleTimeString("en-GB", { hour12: false });
+      if (liveState.sensors) {
+        const online = (Date.now() - lastHeartbeatTime < 6000);
+        document.getElementById("espDot").className = online ? "led-dot live" : "led-dot offline";
+        document.getElementById("espStatusText").textContent = online ? "LIVE STREAM (ESP32-S3)" : "ESP32-S3 STANDBY";
+      }
     }, 1000);
 
     initPortal();
-    addLog("SCADA HMI initialized. Waiting for ESP32-S3 hardware truth from /factory_514.", "info");
-    fetchTelemetry();
-    setInterval(fetchTelemetry, 1200);
+    addLog("SCADA HMI initialized. Opening real-time stream to /factory_514.", "info");
+    connectRealtimeStream();
   </script>
 </body>
 </html>
